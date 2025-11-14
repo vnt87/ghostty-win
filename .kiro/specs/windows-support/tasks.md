@@ -466,21 +466,21 @@
     - Generate build artifacts
     - _Requirements: 14.5_
 
-- [-] 18. Documentation and polish
-  - [-] 18.1 Write Windows-specific documentation
+- [x] 18. Documentation and polish
+  - [x] 18.1 Write Windows-specific documentation
     - Document Windows installation process
     - Document Windows-specific configuration options
     - Document WSL integration
     - Document troubleshooting steps
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
 
-  - [ ] 18.2 Create example configurations
+  - [x] 18.2 Create example configurations
     - Provide PowerShell configuration example
     - Provide WSL configuration example
     - Provide Windows Terminal theme import example
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
 
-  - [ ] 18.3 Create migration guide
+  - [x] 18.3 Create migration guide
     - Document migration from Windows Terminal
     - Document migration from ConEmu
     - Provide config conversion tools
