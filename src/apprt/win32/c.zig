@@ -2113,3 +2113,82 @@ pub extern "shell32" fn ShellExecuteW(
     lpDirectory: ?[*:0]const u16,
     nShowCmd: c_int,
 ) callconv(WINAPI) ?*anyopaque;
+
+
+// Thread Pool APIs
+pub const PTP_POOL = *opaque {};
+pub const PTP_WORK = *opaque {};
+pub const PTP_CALLBACK_INSTANCE = *opaque {};
+pub const PTP_CLEANUP_GROUP = *opaque {};
+
+pub const TP_CALLBACK_ENVIRON = extern struct {
+    Version: DWORD,
+    Pool: ?PTP_POOL,
+    CleanupGroup: ?PTP_CLEANUP_GROUP,
+    CleanupGroupCancelCallback: ?*const fn () callconv(WINAPI) void,
+    RaceDll: ?*anyopaque,
+    ActivationContext: ?*anyopaque,
+    FinalizationCallback: ?*const fn () callconv(WINAPI) void,
+    u: extern union {
+        Flags: DWORD,
+        s: extern struct {
+            LongFunction: DWORD,
+            Persistent: DWORD,
+            Private: DWORD,
+        },
+    },
+    CallbackPriority: c_int,
+    Size: DWORD,
+};
+
+pub extern "kernel32" fn CreateThreadpool(reserved: ?*anyopaque) callconv(WINAPI) ?PTP_POOL;
+pub extern "kernel32" fn CloseThreadpool(pool: PTP_POOL) callconv(WINAPI) void;
+pub extern "kernel32" fn SetThreadpoolThreadMinimum(pool: PTP_POOL, min: DWORD) callconv(WINAPI) BOOL;
+pub extern "kernel32" fn SetThreadpoolThreadMaximum(pool: PTP_POOL, max: DWORD) callconv(WINAPI) void;
+
+pub extern "kernel32" fn InitializeThreadpoolEnvironment(pcbe: *TP_CALLBACK_ENVIRON) callconv(WINAPI) void;
+pub extern "kernel32" fn DestroyThreadpoolEnvironment(pcbe: *TP_CALLBACK_ENVIRON) callconv(WINAPI) void;
+pub extern "kernel32" fn SetThreadpoolCallbackPool(pcbe: *TP_CALLBACK_ENVIRON, pool: PTP_POOL) callconv(WINAPI) void;
+pub extern "kernel32" fn SetThreadpoolCallbackCleanupGroup(pcbe: *TP_CALLBACK_ENVIRON, cleanup_group: PTP_CLEANUP_GROUP, cleanup_callback: ?*const fn () callconv(WINAPI) void) callconv(WINAPI) void;
+
+pub extern "kernel32" fn CreateThreadpoolCleanupGroup() callconv(WINAPI) ?PTP_CLEANUP_GROUP;
+pub extern "kernel32" fn CloseThreadpoolCleanupGroup(cleanup_group: PTP_CLEANUP_GROUP) callconv(WINAPI) void;
+pub extern "kernel32" fn CloseThreadpoolCleanupGroupMembers(cleanup_group: PTP_CLEANUP_GROUP, cancel_pending: BOOL, cleanup_context: ?*anyopaque) callconv(WINAPI) void;
+
+pub extern "kernel32" fn CreateThreadpoolWork(
+    callback: *const fn (PTP_CALLBACK_INSTANCE, ?*anyopaque, PTP_WORK) callconv(.C) void,
+    context: ?*anyopaque,
+    pcbe: *TP_CALLBACK_ENVIRON,
+) callconv(WINAPI) ?PTP_WORK;
+pub extern "kernel32" fn SubmitThreadpoolWork(work: PTP_WORK) callconv(WINAPI) void;
+pub extern "kernel32" fn CloseThreadpoolWork(work: PTP_WORK) callconv(WINAPI) void;
+
+// Thread Priority Constants
+pub const THREAD_PRIORITY_IDLE = -15;
+pub const THREAD_PRIORITY_LOWEST = -2;
+pub const THREAD_PRIORITY_BELOW_NORMAL = -1;
+pub const THREAD_PRIORITY_NORMAL = 0;
+pub const THREAD_PRIORITY_ABOVE_NORMAL = 1;
+pub const THREAD_PRIORITY_HIGHEST = 2;
+pub const THREAD_PRIORITY_TIME_CRITICAL = 15;
+
+pub extern "kernel32" fn GetCurrentThread() callconv(WINAPI) HANDLE;
+pub extern "kernel32" fn SetThreadPriority(hThread: HANDLE, nPriority: c_int) callconv(WINAPI) BOOL;
+pub extern "kernel32" fn SetThreadAffinityMask(hThread: HANDLE, dwThreadAffinityMask: usize) callconv(WINAPI) usize;
+
+// Event APIs
+pub extern "kernel32" fn CreateEventW(
+    lpEventAttributes: ?*anyopaque,
+    bManualReset: BOOL,
+    bInitialState: BOOL,
+    lpName: ?[*:0]const u16,
+) callconv(WINAPI) ?HANDLE;
+
+pub extern "kernel32" fn SetEvent(hEvent: HANDLE) callconv(WINAPI) BOOL;
+pub extern "kernel32" fn ResetEvent(hEvent: HANDLE) callconv(WINAPI) BOOL;
+
+pub const WAIT_OBJECT_0 = 0x00000000;
+pub const WAIT_TIMEOUT = 0x00000102;
+pub const WAIT_FAILED = 0xFFFFFFFF;
+
+pub extern "kernel32" fn WaitForSingleObject(hHandle: HANDLE, dwMilliseconds: DWORD) callconv(WINAPI) DWORD;

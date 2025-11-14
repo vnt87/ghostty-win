@@ -539,6 +539,44 @@ ghostty --show-config
    env = GHOSTTY_TERM=true
    ```
 
+## Crash Reporting
+
+### Automatic Crash Dumps
+
+Ghostty automatically generates crash dumps when it encounters an unhandled exception.
+
+**Crash Dump Location**:
+```powershell
+# Crash dumps are stored in:
+$env:LOCALAPPDATA\ghostty\crashes\
+
+# List recent crash dumps
+Get-ChildItem "$env:LOCALAPPDATA\ghostty\crashes" | Sort-Object LastWriteTime -Descending
+```
+
+**Crash Dump Contents**:
+- `.dmp` file: Minidump for debugging
+- `.txt` file: System information and exception details
+
+**Analyzing Crash Dumps**:
+```powershell
+# View crash information
+Get-Content "$env:LOCALAPPDATA\ghostty\crashes\ghostty_crash_*.txt"
+
+# Crash dumps can be analyzed with:
+# - Visual Studio Debugger
+# - WinDbg (Windows Debugger)
+# - Include in bug reports for developer analysis
+```
+
+### Error Dialogs
+
+When Ghostty encounters a critical error, it displays a native Windows dialog with:
+- Error description
+- Log file location
+- Crash dump location
+- Option to open the log directory
+
 ## Logging and Debugging
 
 ### Enable Debug Logging
@@ -553,6 +591,19 @@ debug-renderer = true
 debug-font-backend = true
 debug-input = true
 debug-pty = true
+```
+
+### Log File Locations
+
+```powershell
+# Application logs
+$env:LOCALAPPDATA\ghostty\logs\
+
+# View recent logs
+Get-Content "$env:LOCALAPPDATA\ghostty\logs\ghostty.log" -Tail 50
+
+# Search logs for errors
+Select-String -Path "$env:LOCALAPPDATA\ghostty\logs\*.log" -Pattern "ERROR|FATAL"
 ```
 
 ### Collect System Information

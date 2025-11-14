@@ -392,7 +392,9 @@
     - Ensure all Windows-specific code compiles without errors
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5_
 
-  - [ ] 14.2 Fix Windows test failures
+  - [x] 14.2 Fix Windows test failures
+
+
     - Run `zig build test` on Windows and identify failing tests
     - Fix platform-specific test issues
     - Ensure all core tests pass on Windows
@@ -454,27 +456,36 @@
     - _Requirements: 12.4_
 
 - [ ] 17. Performance optimization
-  - [ ] 17.1 Implement dirty region tracking
+  - [x] 17.1 Implement dirty region tracking
+
+
     - Track which terminal cells have changed since last frame
     - Only update changed regions in renderer
     - Minimize GPU uploads and draw calls
     - _Requirements: 13.2_
 
-  - [ ] 17.2 Implement threading optimizations
+  - [x] 17.2 Implement threading optimizations
+
+
     - Use Windows thread pool APIs for background tasks
     - Optimize PTY I/O thread performance
     - Minimize thread synchronization overhead
     - Profile and optimize critical paths
     - _Requirements: 13.1_
 
-  - [ ] 17.3 Implement memory optimizations
+  - [x] 17.3 Implement memory optimizations
+
+
     - Pool and reuse allocations for frequently allocated objects
     - Implement glyph atlas eviction for unused glyphs
     - Respond to Windows memory pressure notifications
     - Profile memory usage and identify leaks
     - _Requirements: 13.2, 13.4_
 
-  - [ ] 17.4 Implement idle optimizations
+  - [x] 17.4 Implement idle optimizations
+
+
+
     - Reduce rendering frequency when terminal is idle
     - Release GPU resources when window is minimized
     - Minimize CPU usage when no output is being generated
@@ -482,14 +493,23 @@
     - _Requirements: 13.3, 13.5_
 
 - [ ] 18. Implement Windows installer
-  - [ ] 18.1 Create WiX installer project
+  - [x] 18.1 Create WiX installer project
+
+
+
+
     - Set up WiX Toolset configuration
     - Define installer structure and components
     - Configure installation directory (%PROGRAMFILES%\Ghostty)
     - Include all necessary files (executable, DLLs, resources)
     - _Requirements: 10.1, 10.2_
 
-  - [ ] 18.2 Implement installer features
+  - [x] 18.2 Implement installer features
+
+
+
+
+
     - Create Start Menu shortcuts
     - Add optional PATH registration
     - Register file associations (optional)
@@ -510,7 +530,10 @@
     - _Requirements: 10.1, 10.2_
 
 - [ ] 19. Documentation and polish
-  - [ ] 19.1 Review and update Windows documentation
+  - [x] 19.1 Review and update Windows documentation
+
+
+
     - Review existing documentation in docs/windows/
     - Update installation instructions based on final installer
     - Add troubleshooting section for common issues

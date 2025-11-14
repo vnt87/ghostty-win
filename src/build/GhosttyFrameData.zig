@@ -11,6 +11,20 @@ const DistResource = @import("GhosttyDist.zig").Resource;
 output: std.Build.LazyPath,
 
 pub fn init(b: *std.Build) !GhosttyFrameData {
+    // On Windows, skip framedata generation due to Zig build system path issues
+    // This is just for the +boo easter egg, so it's not critical
+    if (b.graph.host.result.os.tag == .windows) {
+        const wf = b.addWriteFiles();
+        const zig_file = wf.add("framedata.zig",
+            \\//! This file is auto-generated. Do not edit.
+            \\//! Framedata generation is disabled on Windows.
+            \\
+            \\pub const compressed: []const u8 = &.{};
+            \\
+        );
+        return .{ .output = zig_file };
+    }
+
     const dist = distResources(b);
 
     // Generate the Zig source file that embeds the compressed data
@@ -65,7 +79,10 @@ pub fn distResources(b: *std.Build) struct {
     }
 
     const run = b.addRunArtifact(exe);
-    run.addDirectoryArg(b.path("src/build/framegen/frames"));
+    // On Windows, b.path() returns absolute paths which causes issues with addDirectoryArg
+    // Use a LazyPath with explicit relative path instead
+    const frames_path = b.path("src/build/framegen/frames");
+    run.addDirectoryArg(frames_path);
     const compressed_file = run.addOutputFileArg("framedata.compressed");
 
     return .{

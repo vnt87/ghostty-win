@@ -37,6 +37,59 @@ If you encounter issues with Ghostty on Windows:
 3. Open a new issue using the Windows bug report template
 4. Join the [Discord community](https://discord.gg/ghostty) for help
 
+## Current Status
+
+The Windows implementation of Ghostty is feature-complete and includes:
+
+- ✅ Native Win32 application with Direct3D 11 rendering
+- ✅ ConPTY integration for terminal emulation
+- ✅ DirectWrite font rendering with ligature support
+- ✅ Full keyboard, mouse, and IME input support
+- ✅ WSL (Windows Subsystem for Linux) integration
+- ✅ Windows Terminal color scheme compatibility
+- ✅ Native Windows dialogs and error reporting
+- ✅ Crash dump generation for debugging
+- ✅ Performance optimizations (dirty region tracking, memory pooling, idle detection)
+- ✅ Windows 11 modern styling support
+
+### Known Limitations
+
+- The Windows build currently requires Zig 0.16.0+ due to a path handling issue in Zig 0.15.2
+- Some advanced features may differ from the macOS/Linux versions
+- Installer package is under development
+
+## Performance Features
+
+Ghostty on Windows includes several performance optimizations:
+
+- **Dirty Region Tracking**: Only updates changed terminal cells to minimize GPU uploads
+- **Memory Pooling**: Reuses allocations to reduce memory pressure
+- **Adaptive Rendering**: Automatically reduces frame rate when idle
+- **GPU Resource Management**: Releases resources when minimized
+- **Lock-free I/O Buffers**: Optimized PTY communication
+
 ## Contributing
 
 Windows-specific contributions are welcome! See the main [Contributing Guide](../../CONTRIBUTING.md) for general guidelines.
+
+### Building from Source
+
+To build Ghostty on Windows, you'll need:
+
+- Zig 0.16.0 or later
+- Visual Studio 2022 with Windows SDK
+- Git for version control
+
+```powershell
+# Clone the repository
+git clone https://github.com/ghostty-org/ghostty
+cd ghostty
+
+# Build
+zig build
+
+# Run
+zig build run
+```
+
+For more details, see [HACKING.md](../../HACKING.md).
