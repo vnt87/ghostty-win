@@ -1962,8 +1962,8 @@ pub const OSVERSIONINFOEXW = extern struct {
 
 pub const NTSTATUS = i32;
 
-pub extern "kernel32" fn GetVersionExW(lpVersionInformation: *OSVERSIONINFOEXW) callconv(WINAPI) BOOL;
-pub extern "kernel32" fn GetModuleHandleW(lpModuleName: ?[*:0]const u16) callconv(WINAPI) ?HINSTANCE;
+// GetVersionExW defined above
+// GetModuleHandleW defined above
 pub extern "kernel32" fn GetProcAddress(hModule: HINSTANCE, lpProcName: [*:0]const u8) callconv(WINAPI) ?*const anyopaque;
 
 pub const SYSTEM_INFO = extern struct {
@@ -2019,7 +2019,7 @@ pub const EXCEPTION_POINTERS = extern struct {
     ContextRecord: *CONTEXT,
 };
 
-pub const LONG = i32;
+// LONG defined above
 pub const EXCEPTION_CONTINUE_SEARCH = 0;
 pub const EXCEPTION_EXECUTE_HANDLER = 1;
 pub const EXCEPTION_CONTINUE_EXECUTION = -1;
@@ -2054,12 +2054,9 @@ pub extern "dbghelp" fn MiniDumpWriteDump(
 
 pub extern "kernel32" fn GetCurrentProcess() callconv(WINAPI) HANDLE;
 pub extern "kernel32" fn GetCurrentProcessId() callconv(WINAPI) DWORD;
-pub extern "kernel32" fn GetCurrentThreadId() callconv(WINAPI) DWORD;
+// GetCurrentThreadId defined above
 
-// File creation constants
-pub const GENERIC_WRITE = 0x40000000;
-pub const CREATE_ALWAYS = 2;
-pub const FILE_ATTRIBUTE_NORMAL = 0x00000080;
+// File creation constants (GENERIC_WRITE, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL defined above)
 pub const INVALID_HANDLE_VALUE = @as(HANDLE, @ptrFromInt(@as(usize, @bitCast(@as(isize, -1)))));
 
 pub extern "kernel32" fn CreateFileW(
@@ -2075,17 +2072,7 @@ pub extern "kernel32" fn CreateFileW(
 pub extern "kernel32" fn CloseHandle(hObject: HANDLE) callconv(WINAPI) BOOL;
 
 
-// Message Box APIs
-pub const MB_OK = 0x00000000;
-pub const MB_OKCANCEL = 0x00000001;
-pub const MB_YESNO = 0x00000004;
-pub const MB_YESNOCANCEL = 0x00000003;
-pub const MB_RETRYCANCEL = 0x00000005;
-
-pub const MB_ICONERROR = 0x00000010;
-pub const MB_ICONWARNING = 0x00000030;
-pub const MB_ICONINFORMATION = 0x00000040;
-pub const MB_ICONQUESTION = 0x00000020;
+// Message Box APIs (MB_ constants defined above)
 
 pub const IDOK = 1;
 pub const IDCANCEL = 2;
@@ -2095,12 +2082,7 @@ pub const IDIGNORE = 5;
 pub const IDYES = 6;
 pub const IDNO = 7;
 
-pub extern "user32" fn MessageBoxW(
-    hWnd: ?HWND,
-    lpText: [*:0]const u16,
-    lpCaption: [*:0]const u16,
-    uType: UINT,
-) callconv(WINAPI) c_int;
+// MessageBoxW defined above
 
 // Shell APIs
 pub const SW_SHOWNORMAL = 1;
@@ -2187,8 +2169,5 @@ pub extern "kernel32" fn CreateEventW(
 pub extern "kernel32" fn SetEvent(hEvent: HANDLE) callconv(WINAPI) BOOL;
 pub extern "kernel32" fn ResetEvent(hEvent: HANDLE) callconv(WINAPI) BOOL;
 
-pub const WAIT_OBJECT_0 = 0x00000000;
-pub const WAIT_TIMEOUT = 0x00000102;
-pub const WAIT_FAILED = 0xFFFFFFFF;
-
-pub extern "kernel32" fn WaitForSingleObject(hHandle: HANDLE, dwMilliseconds: DWORD) callconv(WINAPI) DWORD;
+// WAIT_ constants defined above
+// WaitForSingleObject defined above
