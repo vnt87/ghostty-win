@@ -240,9 +240,23 @@ fn startWindows(self: *Command, arena: Allocator) !void {
     ) else null;
     defer if (null_fd) |fd| posix.close(fd);
 
-    // TODO: In the case of having FDs instead of pty, need to set up
-    // attributes such that the child process only inherits these handles,
-    // then set bInheritsHandles below.
+    // When using FDs instead of pty, mark them as inheritable so they can
+    // be used by the child process. The pseudo console case handles this
+    // through process thread attributes.
+    if (self.pseudo_console == null) {
+        if (self.stdin) |f| {
+            try windows.SetHandleInformation(f.handle, windows.HANDLE_FLAG_INHERIT, windows.HANDLE_FLAG_INHERIT);
+        }
+        if (self.stdout) |f| {
+            try windows.SetHandleInformation(f.handle, windows.HANDLE_FLAG_INHERIT, windows.HANDLE_FLAG_INHERIT);
+        }
+        if (self.stderr) |f| {
+            try windows.SetHandleInformation(f.handle, windows.HANDLE_FLAG_INHERIT, windows.HANDLE_FLAG_INHERIT);
+        }
+        if (null_fd) |fd| {
+            try windows.SetHandleInformation(fd, windows.HANDLE_FLAG_INHERIT, windows.HANDLE_FLAG_INHERIT);
+        }
+    }
 
     const attribute_list, const stdin, const stdout, const stderr = if (self.pseudo_console) |pseudo_console| b: {
         var attribute_list_size: usize = undefined;

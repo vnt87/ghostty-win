@@ -58,12 +58,20 @@ pub fn restoreMaxFiles(lim: rlimit) void {
 /// free the memory when applicable.
 pub fn allocTmpDir(allocator: std.mem.Allocator) ?[]const u8 {
     if (builtin.os.tag == .windows) {
-        // TODO: what is a good fallback path on windows?
-        const v = std.process.getenvW(std.unicode.utf8ToUtf16LeStringLiteral("TMP")) orelse return null;
-        return std.unicode.utf16LeToUtf8Alloc(allocator, v) catch |e| {
-            log.warn("failed to convert temp dir path from windows string: {}", .{e});
-            return null;
-        };
+        // Try TEMP first (most common), then TMP, then fall back to Windows default
+        const env_vars = [_][]const u8{ "TEMP", "TMP" };
+        for (env_vars) |env_var| {
+            const env_var_w = std.unicode.utf8ToUtf16LeStringLiteral(env_var);
+            if (std.process.getenvW(env_var_w)) |v| {
+                return std.unicode.utf16LeToUtf8Alloc(allocator, v) catch |e| {
+                    log.warn("failed to convert temp dir path from windows string: {}", .{e});
+                    continue;
+                };
+            }
+        }
+
+        // Fall back to Windows default temp directory
+        return allocator.dupe(u8, "C:\\Windows\\Temp") catch null;
     }
     if (posix.getenv("TMPDIR")) |v| return v;
     if (posix.getenv("TMP")) |v| return v;

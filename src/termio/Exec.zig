@@ -176,9 +176,17 @@ pub fn threadEnter(
         }
     }
 
-    // Start our termios timer. We don't support this on Windows.
-    // Fundamentally, we could support this on Windows so we're just
-    // waiting for someone to implement it.
+    // Start our termios timer to detect terminal mode changes (e.g., password input).
+    // On Windows, this is not yet implemented because:
+    // 1. The Windows Pseudo Console API doesn't expose terminal modes like POSIX termios
+    // 2. Would need to use Console API functions to query input mode, which may not
+    //    work reliably with ConPTY
+    // 3. Requires investigation into whether ConPTY preserves canonical/echo modes
+    //
+    // To implement on Windows, would need to:
+    // - Query console input mode using GetConsoleMode
+    // - Check for ENABLE_LINE_INPUT (canonical) and ENABLE_ECHO_INPUT (echo)
+    // - Handle the case where the console is redirected or in virtual terminal mode
     if (comptime builtin.os.tag != .windows) {
         termios_timer.run(
             td.loop,
@@ -321,10 +329,10 @@ fn termiosTimer(
 ) xev.CallbackAction {
     // log.debug("termios timer fired", .{});
 
-    // This should never happen because we guard starting our
-    // timer on windows but we want this assertion to fire if
-    // we ever do start the timer on windows.
-    // TODO: support on windows
+    // Safety check: This callback should never be called on Windows because
+    // we don't start the timer on Windows (see threadEnter). If this panic
+    // fires, it means the timer was accidentally started on Windows.
+    // See the comment in threadEnter for implementation notes.
     if (comptime builtin.os.tag == .windows) {
         @panic("termios timer not implemented on Windows");
     }
