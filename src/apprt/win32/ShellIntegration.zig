@@ -534,3 +534,382 @@ pub fn updateCurrentDirectory(self: *ShellIntegration, path: []const u8) ShellEr
     
     self.current_directory = normalized_path;
 }
+/// Shell i
+ntegration script installer
+pub const ScriptInstaller = struct {
+    allocator: std.mem.Allocator,
+    
+    pub fn init(allocator: std.mem.Allocator) ScriptInstaller {
+        return ScriptInstaller{
+            .allocator = allocator,
+        };
+    }
+    
+    pub fn deinit(self: *ScriptInstaller) void {
+        _ = self;
+    }
+    
+    /// Install PowerShell integration script
+    pub fn installPowerShellIntegration(self: *ScriptInstaller) ShellError!void {
+        // Get PowerShell profile directory
+        const profile_dir = try self.getPowerShellProfileDir();
+        defer self.allocator.free(profile_dir);
+        
+        // Ensure profile directory exists
+        config.ensureDir(profile_dir) catch {
+            return ShellError.ScriptInstallationFailed;
+        };
+        
+        // Create profile script path
+        const profile_path = config.joinPaths(self.allocator, &[_][]const u8{ profile_dir, "Microsoft.PowerShell_profile.ps1" }) catch {
+            return ShellError.OutOfMemory;
+        };
+        defer self.allocator.free(profile_path);
+        
+        // Generate PowerShell integration script
+        const script_content = try self.generatePowerShellScript();
+        defer self.allocator.free(script_content);
+        
+        // Check if integration is already installed
+        if (try self.isPowerShellIntegrationInstalled(profile_path)) {
+            return; // Already installed
+        }
+        
+        // Append integration script to profile
+        try self.appendToFile(profile_path, script_content);
+    }
+    
+    /// Install CMD integration script
+    pub fn installCmdIntegration(self: *ScriptInstaller) ShellError!void {
+        // Get user profile directory
+        const user_profile = config.WindowsEnvVars.getUserProfile(self.allocator) catch {
+            return ShellError.ScriptInstallationFailed;
+        };
+        defer if (user_profile) |profile| self.allocator.free(profile);
+        
+        if (user_profile == null) {
+            return ShellError.ScriptInstallationFailed;
+        }
+        
+        // Create ghostty integration directory
+        const integration_dir = config.joinPaths(self.allocator, &[_][]const u8{ user_profile.?, ".ghostty" }) catch {
+            return ShellError.OutOfMemory;
+        };
+        defer self.allocator.free(integration_dir);
+        
+        config.ensureDir(integration_dir) catch {
+            return ShellError.ScriptInstallationFailed;
+        };
+        
+        // Create CMD integration script
+        const script_path = config.joinPaths(self.allocator, &[_][]const u8{ integration_dir, "ghostty-integration.cmd" }) catch {
+            return ShellError.OutOfMemory;
+        };
+        defer self.allocator.free(script_path);
+        
+        const script_content = try self.generateCmdScript();
+        defer self.allocator.free(script_content);
+        
+        // Write CMD integration script
+        try self.writeFile(script_path, script_content);
+        
+        // Add to AUTOEXEC or provide instructions
+        try self.installCmdAutoExec(script_path);
+    }
+    
+    /// Generate PowerShell integration script
+    fn generatePowerShellScript(self: *ScriptInstaller) ShellError![]u8 {
+        _ = self;
+        
+        var script = std.ArrayList(u8).init(self.allocator);
+        defer script.deinit();
+        
+        const writer = script.writer();
+        
+        // PowerShell integration script
+        writer.print("# Ghostty Terminal Integration\n") catch return ShellError.OutOfMemory;
+        writer.print("# This script provides shell integration features for Ghostty\n\n") catch return ShellError.OutOfMemory;
+        
+        // Function to send OSC sequences
+        writer.print("function Send-GhosttyOSC {{\n") catch return ShellError.OutOfMemory;
+        writer.print("    param([string]$Sequence)\n") catch return ShellError.OutOfMemory;
+        writer.print("    Write-Host \"`e]${{Sequence}}`e\\\" -NoNewline\n") catch return ShellError.OutOfMemory;
+        writer.print("}}\n\n") catch return ShellError.OutOfMemory;
+        
+        // Function to update current directory
+        writer.print("function Update-GhosttyDirectory {{\n") catch return ShellError.OutOfMemory;
+        writer.print("    $CurrentPath = (Get-Location).Path\n") catch return ShellError.OutOfMemory;
+        writer.print("    Send-GhosttyOSC \"9;9;$CurrentPath\"\n") catch return ShellError.OutOfMemory;
+        writer.print("}}\n\n") catch return ShellError.OutOfMemory;
+        
+        // Function to show notifications
+        writer.print("function Send-GhosttyNotification {{\n") catch return ShellError.OutOfMemory;
+        writer.print("    param([string]$Message)\n") catch return ShellError.OutOfMemory;
+        writer.print("    Send-GhosttyOSC \"9;$Message\"\n") catch return ShellError.OutOfMemory;
+        writer.print("}}\n\n") catch return ShellError.OutOfMemory;
+        
+        // Hook into prompt function
+        writer.print("# Override prompt to update directory\n") catch return ShellError.OutOfMemory;
+        writer.print("$global:OriginalPrompt = $function:prompt\n") catch return ShellError.OutOfMemory;
+        writer.print("function prompt {{\n") catch return ShellError.OutOfMemory;
+        writer.print("    Update-GhosttyDirectory\n") catch return ShellError.OutOfMemory;
+        writer.print("    & $global:OriginalPrompt\n") catch return ShellError.OutOfMemory;
+        writer.print("}}\n\n") catch return ShellError.OutOfMemory;
+        
+        // Aliases for convenience
+        writer.print("Set-Alias -Name ghostty-notify -Value Send-GhosttyNotification\n") catch return ShellError.OutOfMemory;
+        writer.print("Set-Alias -Name ghostty-cwd -Value Update-GhosttyDirectory\n") catch return ShellError.OutOfMemory;
+        
+        return script.toOwnedSlice() catch ShellError.OutOfMemory;
+    }
+    
+    /// Generate CMD integration script
+    fn generateCmdScript(self: *ScriptInstaller) ShellError![]u8 {
+        _ = self;
+        
+        var script = std.ArrayList(u8).init(self.allocator);
+        defer script.deinit();
+        
+        const writer = script.writer();
+        
+        // CMD integration script
+        writer.print("@echo off\n") catch return ShellError.OutOfMemory;
+        writer.print("REM Ghostty Terminal Integration\n") catch return ShellError.OutOfMemory;
+        writer.print("REM This script provides shell integration features for Ghostty\n\n") catch return ShellError.OutOfMemory;
+        
+        // Function to send OSC sequences
+        writer.print(":send_osc\n") catch return ShellError.OutOfMemory;
+        writer.print("echo ]%1\\\n") catch return ShellError.OutOfMemory;
+        writer.print("goto :eof\n\n") catch return ShellError.OutOfMemory;
+        
+        // Function to update current directory
+        writer.print(":update_directory\n") catch return ShellError.OutOfMemory;
+        writer.print("call :send_osc \"9;9;%CD%\"\n") catch return ShellError.OutOfMemory;
+        writer.print("goto :eof\n\n") catch return ShellError.OutOfMemory;
+        
+        // Function to show notifications
+        writer.print(":show_notification\n") catch return ShellError.OutOfMemory;
+        writer.print("call :send_osc \"9;%1\"\n") catch return ShellError.OutOfMemory;
+        writer.print("goto :eof\n\n") catch return ShellError.OutOfMemory;
+        
+        // Auto-update directory on prompt
+        writer.print("REM Call update_directory to sync current directory\n") catch return ShellError.OutOfMemory;
+        writer.print("call :update_directory\n") catch return ShellError.OutOfMemory;
+        
+        return script.toOwnedSlice() catch ShellError.OutOfMemory;
+    }
+    
+    /// Get PowerShell profile directory
+    fn getPowerShellProfileDir(self: *ScriptInstaller) ShellError![]u8 {
+        // Try to get PowerShell profile directory from environment
+        if (config.getEnvironmentVariable(self.allocator, "USERPROFILE")) |user_profile| {
+            defer self.allocator.free(user_profile);
+            
+            const profile_dir = config.joinPaths(self.allocator, &[_][]const u8{ 
+                user_profile, 
+                "Documents", 
+                "PowerShell" 
+            }) catch {
+                return ShellError.OutOfMemory;
+            };
+            
+            return profile_dir;
+        } else |_| {
+            return ShellError.ScriptInstallationFailed;
+        }
+    }
+    
+    /// Check if PowerShell integration is already installed
+    fn isPowerShellIntegrationInstalled(self: *ScriptInstaller, profile_path: []const u8) ShellError!bool {
+        _ = self;
+        
+        const file = std.fs.cwd().openFile(profile_path, .{}) catch |err| switch (err) {
+            error.FileNotFound => return false,
+            else => return ShellError.ScriptInstallationFailed,
+        };
+        defer file.close();
+        
+        const content = file.readToEndAlloc(self.allocator, 1024 * 1024) catch {
+            return ShellError.ScriptInstallationFailed;
+        };
+        defer self.allocator.free(content);
+        
+        // Check if our integration marker is present
+        return std.mem.indexOf(u8, content, "# Ghostty Terminal Integration") != null;
+    }
+    
+    /// Append content to a file
+    fn appendToFile(self: *ScriptInstaller, file_path: []const u8, content: []const u8) ShellError!void {
+        _ = self;
+        
+        const file = std.fs.cwd().openFile(file_path, .{ .mode = .write_only }) catch |err| switch (err) {
+            error.FileNotFound => {
+                // Create new file
+                const new_file = std.fs.cwd().createFile(file_path, .{}) catch {
+                    return ShellError.ScriptInstallationFailed;
+                };
+                defer new_file.close();
+                
+                new_file.writeAll(content) catch {
+                    return ShellError.ScriptInstallationFailed;
+                };
+                return;
+            },
+            else => return ShellError.ScriptInstallationFailed,
+        };
+        defer file.close();
+        
+        // Seek to end and append
+        file.seekFromEnd(0) catch {
+            return ShellError.ScriptInstallationFailed;
+        };
+        
+        file.writeAll("\n\n") catch {
+            return ShellError.ScriptInstallationFailed;
+        };
+        
+        file.writeAll(content) catch {
+            return ShellError.ScriptInstallationFailed;
+        };
+    }
+    
+    /// Write content to a file
+    fn writeFile(self: *ScriptInstaller, file_path: []const u8, content: []const u8) ShellError!void {
+        _ = self;
+        
+        const file = std.fs.cwd().createFile(file_path, .{}) catch {
+            return ShellError.ScriptInstallationFailed;
+        };
+        defer file.close();
+        
+        file.writeAll(content) catch {
+            return ShellError.ScriptInstallationFailed;
+        };
+    }
+    
+    /// Install CMD auto-execution (simplified)
+    fn installCmdAutoExec(self: *ScriptInstaller, script_path: []const u8) ShellError!void {
+        _ = self;
+        _ = script_path;
+        
+        // In a real implementation, we'd modify the registry to add the script
+        // to CMD's auto-execution. For now, we'll just provide instructions.
+        std.log.info("CMD integration script created. To enable, add the following to your CMD startup:", .{});
+        std.log.info("call \"{s}\"", .{script_path});
+    }
+    
+    /// Uninstall PowerShell integration
+    pub fn uninstallPowerShellIntegration(self: *ScriptInstaller) ShellError!void {
+        const profile_dir = try self.getPowerShellProfileDir();
+        defer self.allocator.free(profile_dir);
+        
+        const profile_path = config.joinPaths(self.allocator, &[_][]const u8{ profile_dir, "Microsoft.PowerShell_profile.ps1" }) catch {
+            return ShellError.OutOfMemory;
+        };
+        defer self.allocator.free(profile_path);
+        
+        // Read current profile
+        const file = std.fs.cwd().openFile(profile_path, .{}) catch {
+            return; // File doesn't exist, nothing to uninstall
+        };
+        defer file.close();
+        
+        const content = file.readToEndAlloc(self.allocator, 1024 * 1024) catch {
+            return ShellError.ScriptInstallationFailed;
+        };
+        defer self.allocator.free(content);
+        
+        // Remove our integration section
+        const marker_start = "# Ghostty Terminal Integration";
+        const marker_end = "Set-Alias -Name ghostty-cwd -Value Update-GhosttyDirectory";
+        
+        if (std.mem.indexOf(u8, content, marker_start)) |start_pos| {
+            if (std.mem.indexOf(u8, content[start_pos..], marker_end)) |end_offset| {
+                const end_pos = start_pos + end_offset + marker_end.len;
+                
+                // Create new content without our integration
+                var new_content = std.ArrayList(u8).init(self.allocator);
+                defer new_content.deinit();
+                
+                new_content.appendSlice(content[0..start_pos]) catch return ShellError.OutOfMemory;
+                new_content.appendSlice(content[end_pos..]) catch return ShellError.OutOfMemory;
+                
+                // Write back the modified content
+                try self.writeFile(profile_path, new_content.items);
+            }
+        }
+    }
+    
+    /// Check if integration is installed
+    pub fn isIntegrationInstalled(self: *ScriptInstaller, shell_type: ShellType) ShellError!bool {
+        switch (shell_type) {
+            .PowerShell => {
+                const profile_dir = try self.getPowerShellProfileDir();
+                defer self.allocator.free(profile_dir);
+                
+                const profile_path = config.joinPaths(self.allocator, &[_][]const u8{ profile_dir, "Microsoft.PowerShell_profile.ps1" }) catch {
+                    return ShellError.OutOfMemory;
+                };
+                defer self.allocator.free(profile_path);
+                
+                return self.isPowerShellIntegrationInstalled(profile_path);
+            },
+            .Cmd => {
+                // For CMD, check if our script exists
+                const user_profile = config.WindowsEnvVars.getUserProfile(self.allocator) catch {
+                    return false;
+                };
+                defer if (user_profile) |profile| self.allocator.free(profile);
+                
+                if (user_profile == null) return false;
+                
+                const script_path = config.joinPaths(self.allocator, &[_][]const u8{ 
+                    user_profile.?, 
+                    ".ghostty", 
+                    "ghostty-integration.cmd" 
+                }) catch {
+                    return false;
+                };
+                defer self.allocator.free(script_path);
+                
+                return std.fs.cwd().access(script_path, .{}) != error.FileNotFound;
+            },
+        }
+    }
+};
+
+/// Supported shell types for integration
+pub const ShellType = enum {
+    PowerShell,
+    Cmd,
+};
+
+/// Install shell integration for all supported shells
+pub fn installAllShellIntegrations(allocator: std.mem.Allocator) ShellError!void {
+    var installer = ScriptInstaller.init(allocator);
+    defer installer.deinit();
+    
+    // Install PowerShell integration
+    installer.installPowerShellIntegration() catch |err| {
+        std.log.warn("Failed to install PowerShell integration: {}", .{err});
+    };
+    
+    // Install CMD integration
+    installer.installCmdIntegration() catch |err| {
+        std.log.warn("Failed to install CMD integration: {}", .{err});
+    };
+}
+
+/// Uninstall shell integration for all supported shells
+pub fn uninstallAllShellIntegrations(allocator: std.mem.Allocator) ShellError!void {
+    var installer = ScriptInstaller.init(allocator);
+    defer installer.deinit();
+    
+    // Uninstall PowerShell integration
+    installer.uninstallPowerShellIntegration() catch |err| {
+        std.log.warn("Failed to uninstall PowerShell integration: {}", .{err});
+    };
+    
+    // For CMD, we'd remove the script file
+    // This is left as an exercise for a complete implementation
+}

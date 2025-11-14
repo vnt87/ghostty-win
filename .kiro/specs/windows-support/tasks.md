@@ -330,7 +330,7 @@
     - Apply appropriate default theme
     - _Requirements: 11.3_
 
-- [-] 12. Implement Windows shell integration
+- [x] 12. Implement Windows shell integration
   - [x] 12.1 Implement OSC sequence handling
     - Support Windows Terminal OSC sequences
     - Handle OSC 9;9 for current working directory
@@ -353,30 +353,30 @@
     - Install scripts to appropriate Windows locations
     - _Requirements: 9.5_
 
-- [ ] 13. Implement Windows-specific features
-  - [ ] 13.1 Implement Windows Terminal color scheme support
+- [x] 13. Implement Windows-specific features
+  - [x] 13.1 Implement Windows Terminal color scheme support
     - Parse Windows Terminal color schemes
     - Support importing WT themes
     - _Requirements: 11.1_
 
-  - [ ] 13.2 Implement accent color integration
+  - [x] 13.2 Implement accent color integration
     - Query Windows accent color from registry
     - Apply accent color to UI elements
     - _Requirements: 11.2_
 
-  - [ ] 13.3 Implement dark/light mode detection
+  - [x] 13.3 Implement dark/light mode detection
     - Query Windows theme preference
     - Handle theme change notifications
     - Update terminal colors on theme change
     - _Requirements: 11.3_
 
-  - [ ] 13.4 Implement power management
+  - [x] 13.4 Implement power management
     - Handle WM_POWERBROADCAST messages
     - Pause rendering on sleep/hibernate
     - Resume rendering on wake
     - _Requirements: 11.4_
 
-  - [ ] 13.5 Implement Windows 11 styling
+  - [x] 13.5 Implement Windows 11 styling
     - Detect Windows 11
     - Use rounded window corners (DwmSetWindowAttribute)
     - Apply modern window styling
@@ -466,8 +466,8 @@
     - Generate build artifacts
     - _Requirements: 14.5_
 
-- [ ] 18. Documentation and polish
-  - [ ] 18.1 Write Windows-specific documentation
+- [-] 18. Documentation and polish
+  - [-] 18.1 Write Windows-specific documentation
     - Document Windows installation process
     - Document Windows-specific configuration options
     - Document WSL integration

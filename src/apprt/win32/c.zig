@@ -638,6 +638,81 @@ pub extern "kernel32" fn QueryFullProcessImageNameW(
 // Path constants
 pub const MAX_PATH = 260;
 
+// Power management constants
+pub const PBT_APMSUSPEND = 0x0004;
+pub const PBT_APMRESUMEAUTOMATIC = 0x0012;
+pub const PBT_APMRESUMESUSPEND = 0x0007;
+pub const PBT_POWERSETTINGCHANGE = 0x8013;
+
+pub const DEVICE_NOTIFY_WINDOW_HANDLE = 0x00000000;
+
+// Power status structure
+pub const SYSTEM_POWER_STATUS = extern struct {
+    ACLineStatus: u8,
+    BatteryFlag: u8,
+    BatteryLifePercent: u8,
+    SystemStatusFlag: u8,
+    BatteryLifeTime: DWORD,
+    BatteryFullLifeTime: DWORD,
+};
+
+// Power management functions
+pub extern "kernel32" fn GetSystemPowerStatus(
+    lpSystemPowerStatus: *SYSTEM_POWER_STATUS,
+) callconv(WINAPI) BOOL;
+
+pub extern "user32" fn RegisterPowerSettingNotification(
+    hRecipient: HANDLE,
+    PowerSettingGuid: *const GUID,
+    Flags: DWORD,
+) callconv(WINAPI) ?HANDLE;
+
+// Windows version info
+pub const OSVERSIONINFOW = extern struct {
+    dwOSVersionInfoSize: DWORD,
+    dwMajorVersion: DWORD,
+    dwMinorVersion: DWORD,
+    dwBuildNumber: DWORD,
+    dwPlatformId: DWORD,
+    szCSDVersion: [128]u16,
+};
+
+pub extern "kernel32" fn GetVersionExW(
+    lpVersionInformation: *OSVERSIONINFOW,
+) callconv(WINAPI) BOOL;
+
+// DWM window attributes
+pub const DWMWA_WINDOW_CORNER_PREFERENCE = 33;
+pub const DWMWA_SYSTEMBACKDROP_TYPE = 38;
+pub const DWMWA_CAPTION_COLOR = 35;
+pub const DWMWA_BORDER_COLOR = 34;
+pub const DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
+
+// DWM corner preferences
+pub const DWM_WINDOW_CORNER_PREFERENCE = enum(u32) {
+    DWMWCP_DEFAULT = 0,
+    DWMWCP_DONOTROUND = 1,
+    DWMWCP_ROUND = 2,
+    DWMWCP_ROUNDSMALL = 3,
+};
+
+// DWM backdrop types
+pub const DWM_SYSTEMBACKDROP_TYPE = enum(u32) {
+    DWMSBT_AUTO = 0,
+    DWMSBT_NONE = 1,
+    DWMSBT_MAINWINDOW = 2,
+    DWMSBT_TRANSIENTWINDOW = 3,
+    DWMSBT_TABBEDWINDOW = 4,
+};
+
+// DWM functions
+pub extern "dwmapi" fn DwmSetWindowAttribute(
+    hwnd: HWND,
+    dwAttribute: DWORD,
+    pvAttribute: *const anyopaque,
+    cbAttribute: DWORD,
+) callconv(WINAPI) HRESULT;
+
 // ============================================================================
 // Direct3D 11 and DXGI Bindings
 // ============================================================================
