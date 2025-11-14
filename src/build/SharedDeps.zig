@@ -546,6 +546,7 @@ pub fn add(
         switch (self.config.app_runtime) {
             .none => {},
             .gtk => try self.addGtkNg(step),
+            .win32 => {}, // Windows uses native Win32 APIs, no additional dependencies needed here
         }
     }
 

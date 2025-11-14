@@ -1282,12 +1282,12 @@ pub const DWRITE_FONT_SIMULATIONS_OBLIQUE = 0x0002;
 // IDWriteFactory methods
 pub const IDWriteFactory_VTable = extern struct {
     // IUnknown methods
-    QueryInterface: *const fn (*c.IDWriteFactory, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
-    AddRef: *const fn (*c.IDWriteFactory) callconv(WINAPI) u32,
-    Release: *const fn (*c.IDWriteFactory) callconv(WINAPI) u32,
+    QueryInterface: *const fn (*IDWriteFactory, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
+    AddRef: *const fn (*IDWriteFactory) callconv(WINAPI) u32,
+    Release: *const fn (*IDWriteFactory) callconv(WINAPI) u32,
 
     // IDWriteFactory methods (simplified - only essential ones)
-    GetSystemFontCollection: *const fn (*c.IDWriteFactory, *?*c.IDWriteFontCollection, BOOL) callconv(WINAPI) HRESULT,
+    GetSystemFontCollection: *const fn (*IDWriteFactory, *?*IDWriteFontCollection, BOOL) callconv(WINAPI) HRESULT,
     CreateCustomFontCollection: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     RegisterFontCollectionLoader: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     UnregisterFontCollectionLoader: *const fn () callconv(WINAPI) HRESULT, // Placeholder
@@ -1299,62 +1299,62 @@ pub const IDWriteFactory_VTable = extern struct {
     CreateCustomRenderingParams: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     RegisterFontFileLoader: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     UnregisterFontFileLoader: *const fn () callconv(WINAPI) HRESULT, // Placeholder
-    CreateTextFormat: *const fn (*c.IDWriteFactory, [*:0]const u16, ?*c.IDWriteFontCollection, c.DWRITE_FONT_WEIGHT, c.DWRITE_FONT_STYLE, c.DWRITE_FONT_STRETCH, f32, [*:0]const u16, *?*c.IDWriteTextFormat) callconv(WINAPI) HRESULT,
+    CreateTextFormat: *const fn (*IDWriteFactory, [*:0]const u16, ?*IDWriteFontCollection, DWRITE_FONT_WEIGHT, DWRITE_FONT_STYLE, DWRITE_FONT_STRETCH, f32, [*:0]const u16, *?*IDWriteTextFormat) callconv(WINAPI) HRESULT,
     CreateTypography: *const fn () callconv(WINAPI) HRESULT, // Placeholder
-    GetGdiInterop: *const fn (*c.IDWriteFactory, *?*c.IDWriteGdiInterop) callconv(WINAPI) HRESULT,
+    GetGdiInterop: *const fn (*IDWriteFactory, *?*IDWriteGdiInterop) callconv(WINAPI) HRESULT,
 };
 
 // IDWriteFontCollection methods
 pub const IDWriteFontCollection_VTable = extern struct {
     // IUnknown methods
-    QueryInterface: *const fn (*c.IDWriteFontCollection, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
-    AddRef: *const fn (*c.IDWriteFontCollection) callconv(WINAPI) u32,
-    Release: *const fn (*c.IDWriteFontCollection) callconv(WINAPI) u32,
+    QueryInterface: *const fn (*IDWriteFontCollection, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
+    AddRef: *const fn (*IDWriteFontCollection) callconv(WINAPI) u32,
+    Release: *const fn (*IDWriteFontCollection) callconv(WINAPI) u32,
 
     // IDWriteFontCollection methods
-    GetFontFamilyCount: *const fn (*c.IDWriteFontCollection) callconv(WINAPI) u32,
-    GetFontFamily: *const fn (*c.IDWriteFontCollection, u32, *?*c.IDWriteFontFamily) callconv(WINAPI) HRESULT,
-    FindFamilyName: *const fn (*c.IDWriteFontCollection, [*:0]const u16, *u32, *BOOL) callconv(WINAPI) HRESULT,
-    GetFontFromFontFace: *const fn (*c.IDWriteFontCollection, *c.IDWriteFontFace, *?*c.IDWriteFont) callconv(WINAPI) HRESULT,
+    GetFontFamilyCount: *const fn (*IDWriteFontCollection) callconv(WINAPI) u32,
+    GetFontFamily: *const fn (*IDWriteFontCollection, u32, *?*IDWriteFontFamily) callconv(WINAPI) HRESULT,
+    FindFamilyName: *const fn (*IDWriteFontCollection, [*:0]const u16, *u32, *BOOL) callconv(WINAPI) HRESULT,
+    GetFontFromFontFace: *const fn (*IDWriteFontCollection, *IDWriteFontFace, *?*IDWriteFont) callconv(WINAPI) HRESULT,
 };
 
 // IDWriteFontFamily methods
 pub const IDWriteFontFamily_VTable = extern struct {
     // IUnknown methods
-    QueryInterface: *const fn (*c.IDWriteFontFamily, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
-    AddRef: *const fn (*c.IDWriteFontFamily) callconv(WINAPI) u32,
-    Release: *const fn (*c.IDWriteFontFamily) callconv(WINAPI) u32,
+    QueryInterface: *const fn (*IDWriteFontFamily, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
+    AddRef: *const fn (*IDWriteFontFamily) callconv(WINAPI) u32,
+    Release: *const fn (*IDWriteFontFamily) callconv(WINAPI) u32,
 
     // IDWriteFontList methods (IDWriteFontFamily inherits from IDWriteFontList)
-    GetFontCollection: *const fn (*c.IDWriteFontFamily, *?*c.IDWriteFontCollection) callconv(WINAPI) HRESULT,
-    GetFontCount: *const fn (*c.IDWriteFontFamily) callconv(WINAPI) u32,
-    GetFont: *const fn (*c.IDWriteFontFamily, u32, *?*c.IDWriteFont) callconv(WINAPI) HRESULT,
+    GetFontCollection: *const fn (*IDWriteFontFamily, *?*IDWriteFontCollection) callconv(WINAPI) HRESULT,
+    GetFontCount: *const fn (*IDWriteFontFamily) callconv(WINAPI) u32,
+    GetFont: *const fn (*IDWriteFontFamily, u32, *?*IDWriteFont) callconv(WINAPI) HRESULT,
 
     // IDWriteFontFamily methods
-    GetFamilyNames: *const fn (*c.IDWriteFontFamily, *?*c.IDWriteLocalizedStrings) callconv(WINAPI) HRESULT,
-    GetFirstMatchingFont: *const fn (*c.IDWriteFontFamily, c.DWRITE_FONT_WEIGHT, c.DWRITE_FONT_STRETCH, c.DWRITE_FONT_STYLE, *?*c.IDWriteFont) callconv(WINAPI) HRESULT,
+    GetFamilyNames: *const fn (*IDWriteFontFamily, *?*IDWriteLocalizedStrings) callconv(WINAPI) HRESULT,
+    GetFirstMatchingFont: *const fn (*IDWriteFontFamily, DWRITE_FONT_WEIGHT, DWRITE_FONT_STRETCH, DWRITE_FONT_STYLE, *?*IDWriteFont) callconv(WINAPI) HRESULT,
     GetMatchingFonts: *const fn () callconv(WINAPI) HRESULT, // Placeholder
 };
 
 // IDWriteFont methods
 pub const IDWriteFont_VTable = extern struct {
     // IUnknown methods
-    QueryInterface: *const fn (*c.IDWriteFont, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
-    AddRef: *const fn (*c.IDWriteFont) callconv(WINAPI) u32,
-    Release: *const fn (*c.IDWriteFont) callconv(WINAPI) u32,
+    QueryInterface: *const fn (*IDWriteFont, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
+    AddRef: *const fn (*IDWriteFont) callconv(WINAPI) u32,
+    Release: *const fn (*IDWriteFont) callconv(WINAPI) u32,
 
     // IDWriteFont methods
-    GetFontFamily: *const fn (*c.IDWriteFont, *?*c.IDWriteFontFamily) callconv(WINAPI) HRESULT,
-    GetWeight: *const fn (*c.IDWriteFont) callconv(WINAPI) c.DWRITE_FONT_WEIGHT,
-    GetStretch: *const fn (*c.IDWriteFont) callconv(WINAPI) c.DWRITE_FONT_STRETCH,
-    GetStyle: *const fn (*c.IDWriteFont) callconv(WINAPI) c.DWRITE_FONT_STYLE,
-    IsSymbolFont: *const fn (*c.IDWriteFont) callconv(WINAPI) BOOL,
-    GetFaceNames: *const fn (*c.IDWriteFont, *?*c.IDWriteLocalizedStrings) callconv(WINAPI) HRESULT,
+    GetFontFamily: *const fn (*IDWriteFont, *?*IDWriteFontFamily) callconv(WINAPI) HRESULT,
+    GetWeight: *const fn (*IDWriteFont) callconv(WINAPI) DWRITE_FONT_WEIGHT,
+    GetStretch: *const fn (*IDWriteFont) callconv(WINAPI) DWRITE_FONT_STRETCH,
+    GetStyle: *const fn (*IDWriteFont) callconv(WINAPI) DWRITE_FONT_STYLE,
+    IsSymbolFont: *const fn (*IDWriteFont) callconv(WINAPI) BOOL,
+    GetFaceNames: *const fn (*IDWriteFont, *?*IDWriteLocalizedStrings) callconv(WINAPI) HRESULT,
     GetInformationalStrings: *const fn () callconv(WINAPI) HRESULT, // Placeholder
-    GetSimulations: *const fn (*c.IDWriteFont) callconv(WINAPI) c.DWRITE_FONT_SIMULATIONS,
-    GetMetrics: *const fn (*c.IDWriteFont, *c.DWRITE_FONT_METRICS) callconv(WINAPI) void,
-    HasCharacter: *const fn (*c.IDWriteFont, u32, *BOOL) callconv(WINAPI) HRESULT,
-    CreateFontFace: *const fn (*c.IDWriteFont, *?*c.IDWriteFontFace) callconv(WINAPI) HRESULT,
+    GetSimulations: *const fn (*IDWriteFont) callconv(WINAPI) DWRITE_FONT_SIMULATIONS,
+    GetMetrics: *const fn (*IDWriteFont, *DWRITE_FONT_METRICS) callconv(WINAPI) void,
+    HasCharacter: *const fn (*IDWriteFont, u32, *BOOL) callconv(WINAPI) HRESULT,
+    CreateFontFace: *const fn (*IDWriteFont, *?*IDWriteFontFace) callconv(WINAPI) HRESULT,
 };
 
 // Additional DirectWrite interfaces
@@ -1363,107 +1363,107 @@ pub const IDWriteLocalizedStrings = opaque {};
 // IDWriteLocalizedStrings methods
 pub const IDWriteLocalizedStrings_VTable = extern struct {
     // IUnknown methods
-    QueryInterface: *const fn (*c.IDWriteLocalizedStrings, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
-    AddRef: *const fn (*c.IDWriteLocalizedStrings) callconv(WINAPI) u32,
-    Release: *const fn (*c.IDWriteLocalizedStrings) callconv(WINAPI) u32,
+    QueryInterface: *const fn (*IDWriteLocalizedStrings, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
+    AddRef: *const fn (*IDWriteLocalizedStrings) callconv(WINAPI) u32,
+    Release: *const fn (*IDWriteLocalizedStrings) callconv(WINAPI) u32,
 
     // IDWriteLocalizedStrings methods
-    GetCount: *const fn (*c.IDWriteLocalizedStrings) callconv(WINAPI) u32,
-    FindLocaleName: *const fn (*c.IDWriteLocalizedStrings, [*:0]const u16, *u32, *BOOL) callconv(WINAPI) HRESULT,
-    GetLocaleNameLength: *const fn (*c.IDWriteLocalizedStrings, u32, *u32) callconv(WINAPI) HRESULT,
-    GetLocaleName: *const fn (*c.IDWriteLocalizedStrings, u32, [*]u16, u32) callconv(WINAPI) HRESULT,
-    GetStringLength: *const fn (*c.IDWriteLocalizedStrings, u32, *u32) callconv(WINAPI) HRESULT,
-    GetString: *const fn (*c.IDWriteLocalizedStrings, u32, [*]u16, u32) callconv(WINAPI) HRESULT,
+    GetCount: *const fn (*IDWriteLocalizedStrings) callconv(WINAPI) u32,
+    FindLocaleName: *const fn (*IDWriteLocalizedStrings, [*:0]const u16, *u32, *BOOL) callconv(WINAPI) HRESULT,
+    GetLocaleNameLength: *const fn (*IDWriteLocalizedStrings, u32, *u32) callconv(WINAPI) HRESULT,
+    GetLocaleName: *const fn (*IDWriteLocalizedStrings, u32, [*]u16, u32) callconv(WINAPI) HRESULT,
+    GetStringLength: *const fn (*IDWriteLocalizedStrings, u32, *u32) callconv(WINAPI) HRESULT,
+    GetString: *const fn (*IDWriteLocalizedStrings, u32, [*]u16, u32) callconv(WINAPI) HRESULT,
 };
 
 // Helper macros for COM interface calls (simplified)
 // In a real implementation, these would be more sophisticated
-pub inline fn IDWriteFactory_GetSystemFontCollection(self: *c.IDWriteFactory, collection: *?*c.IDWriteFontCollection, check_for_updates: BOOL) HRESULT {
+pub inline fn IDWriteFactory_GetSystemFontCollection(self: *IDWriteFactory, collection: *?*IDWriteFontCollection, check_for_updates: BOOL) HRESULT {
     const vtable: *const IDWriteFactory_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetSystemFontCollection(self, collection, check_for_updates);
 }
 
-pub inline fn IDWriteFactory_GetGdiInterop(self: *c.IDWriteFactory, gdi_interop: *?*c.IDWriteGdiInterop) HRESULT {
+pub inline fn IDWriteFactory_GetGdiInterop(self: *IDWriteFactory, gdi_interop: *?*IDWriteGdiInterop) HRESULT {
     const vtable: *const IDWriteFactory_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetGdiInterop(self, gdi_interop);
 }
 
-pub inline fn IDWriteFactory_CreateTextFormat(self: *c.IDWriteFactory, font_family_name: [*:0]const u16, font_collection: ?*c.IDWriteFontCollection, font_weight: c.DWRITE_FONT_WEIGHT, font_style: c.DWRITE_FONT_STYLE, font_stretch: c.DWRITE_FONT_STRETCH, font_size: f32, locale_name: [*:0]const u16, text_format: *?*c.IDWriteTextFormat) HRESULT {
+pub inline fn IDWriteFactory_CreateTextFormat(self: *IDWriteFactory, font_family_name: [*:0]const u16, font_collection: ?*IDWriteFontCollection, font_weight: DWRITE_FONT_WEIGHT, font_style: DWRITE_FONT_STYLE, font_stretch: DWRITE_FONT_STRETCH, font_size: f32, locale_name: [*:0]const u16, text_format: *?*IDWriteTextFormat) HRESULT {
     const vtable: *const IDWriteFactory_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.CreateTextFormat(self, font_family_name, font_collection, font_weight, font_style, font_stretch, font_size, locale_name, text_format);
 }
 
-pub inline fn IDWriteFontCollection_GetFontFamilyCount(self: *c.IDWriteFontCollection) u32 {
+pub inline fn IDWriteFontCollection_GetFontFamilyCount(self: *IDWriteFontCollection) u32 {
     const vtable: *const IDWriteFontCollection_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetFontFamilyCount(self);
 }
 
-pub inline fn IDWriteFontCollection_GetFontFamily(self: *c.IDWriteFontCollection, index: u32, font_family: *?*c.IDWriteFontFamily) HRESULT {
+pub inline fn IDWriteFontCollection_GetFontFamily(self: *IDWriteFontCollection, index: u32, font_family: *?*IDWriteFontFamily) HRESULT {
     const vtable: *const IDWriteFontCollection_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetFontFamily(self, index, font_family);
 }
 
-pub inline fn IDWriteFontCollection_FindFamilyName(self: *c.IDWriteFontCollection, family_name: [*:0]const u16, index: *u32, exists: *BOOL) HRESULT {
+pub inline fn IDWriteFontCollection_FindFamilyName(self: *IDWriteFontCollection, family_name: [*:0]const u16, index: *u32, exists: *BOOL) HRESULT {
     const vtable: *const IDWriteFontCollection_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.FindFamilyName(self, family_name, index, exists);
 }
 
-pub inline fn IDWriteFontFamily_GetFamilyNames(self: *c.IDWriteFontFamily, names: *?*c.IDWriteLocalizedStrings) HRESULT {
+pub inline fn IDWriteFontFamily_GetFamilyNames(self: *IDWriteFontFamily, names: *?*IDWriteLocalizedStrings) HRESULT {
     const vtable: *const IDWriteFontFamily_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetFamilyNames(self, names);
 }
 
-pub inline fn IDWriteFontFamily_GetFontCount(self: *c.IDWriteFontFamily) u32 {
+pub inline fn IDWriteFontFamily_GetFontCount(self: *IDWriteFontFamily) u32 {
     const vtable: *const IDWriteFontFamily_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetFontCount(self);
 }
 
-pub inline fn IDWriteFontFamily_GetFont(self: *c.IDWriteFontFamily, index: u32, font: *?*c.IDWriteFont) HRESULT {
+pub inline fn IDWriteFontFamily_GetFont(self: *IDWriteFontFamily, index: u32, font: *?*IDWriteFont) HRESULT {
     const vtable: *const IDWriteFontFamily_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetFont(self, index, font);
 }
 
-pub inline fn IDWriteFontFamily_GetFirstMatchingFont(self: *c.IDWriteFontFamily, weight: c.DWRITE_FONT_WEIGHT, stretch: c.DWRITE_FONT_STRETCH, style: c.DWRITE_FONT_STYLE, font: *?*c.IDWriteFont) HRESULT {
+pub inline fn IDWriteFontFamily_GetFirstMatchingFont(self: *IDWriteFontFamily, weight: DWRITE_FONT_WEIGHT, stretch: DWRITE_FONT_STRETCH, style: DWRITE_FONT_STYLE, font: *?*IDWriteFont) HRESULT {
     const vtable: *const IDWriteFontFamily_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetFirstMatchingFont(self, weight, stretch, style, font);
 }
 
-pub inline fn IDWriteFont_CreateFontFace(self: *c.IDWriteFont, font_face: *?*c.IDWriteFontFace) HRESULT {
+pub inline fn IDWriteFont_CreateFontFace(self: *IDWriteFont, font_face: *?*IDWriteFontFace) HRESULT {
     const vtable: *const IDWriteFont_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.CreateFontFace(self, font_face);
 }
 
-pub inline fn IDWriteFont_GetWeight(self: *c.IDWriteFont) c.DWRITE_FONT_WEIGHT {
+pub inline fn IDWriteFont_GetWeight(self: *IDWriteFont) DWRITE_FONT_WEIGHT {
     const vtable: *const IDWriteFont_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetWeight(self);
 }
 
-pub inline fn IDWriteFont_GetStyle(self: *c.IDWriteFont) c.DWRITE_FONT_STYLE {
+pub inline fn IDWriteFont_GetStyle(self: *IDWriteFont) DWRITE_FONT_STYLE {
     const vtable: *const IDWriteFont_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetStyle(self);
 }
 
-pub inline fn IDWriteFont_GetStretch(self: *c.IDWriteFont) c.DWRITE_FONT_STRETCH {
+pub inline fn IDWriteFont_GetStretch(self: *IDWriteFont) DWRITE_FONT_STRETCH {
     const vtable: *const IDWriteFont_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetStretch(self);
 }
 
-pub inline fn IDWriteFont_HasCharacter(self: *c.IDWriteFont, unicode_value: u32, exists: *BOOL) HRESULT {
+pub inline fn IDWriteFont_HasCharacter(self: *IDWriteFont, unicode_value: u32, exists: *BOOL) HRESULT {
     const vtable: *const IDWriteFont_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.HasCharacter(self, unicode_value, exists);
 }
 
-pub inline fn IDWriteLocalizedStrings_GetCount(self: *c.IDWriteLocalizedStrings) u32 {
+pub inline fn IDWriteLocalizedStrings_GetCount(self: *IDWriteLocalizedStrings) u32 {
     const vtable: *const IDWriteLocalizedStrings_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetCount(self);
 }
 
-pub inline fn IDWriteLocalizedStrings_GetStringLength(self: *c.IDWriteLocalizedStrings, index: u32, length: *u32) HRESULT {
+pub inline fn IDWriteLocalizedStrings_GetStringLength(self: *IDWriteLocalizedStrings, index: u32, length: *u32) HRESULT {
     const vtable: *const IDWriteLocalizedStrings_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetStringLength(self, index, length);
 }
 
-pub inline fn IDWriteLocalizedStrings_GetString(self: *c.IDWriteLocalizedStrings, index: u32, string_buffer: [*]u16, size: u32) HRESULT {
+pub inline fn IDWriteLocalizedStrings_GetString(self: *IDWriteLocalizedStrings, index: u32, string_buffer: [*]u16, size: u32) HRESULT {
     const vtable: *const IDWriteLocalizedStrings_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetString(self, index, string_buffer, size);
 }
@@ -1481,23 +1481,23 @@ pub inline fn IUnknown_Release(self: *anyopaque) u32 {
 // IDWriteFontFace methods
 pub const IDWriteFontFace_VTable = extern struct {
     // IUnknown methods
-    QueryInterface: *const fn (*c.IDWriteFontFace, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
-    AddRef: *const fn (*c.IDWriteFontFace) callconv(WINAPI) u32,
-    Release: *const fn (*c.IDWriteFontFace) callconv(WINAPI) u32,
+    QueryInterface: *const fn (*IDWriteFontFace, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
+    AddRef: *const fn (*IDWriteFontFace) callconv(WINAPI) u32,
+    Release: *const fn (*IDWriteFontFace) callconv(WINAPI) u32,
 
     // IDWriteFontFace methods
-    GetType: *const fn (*c.IDWriteFontFace) callconv(WINAPI) c.DWRITE_FONT_FACE_TYPE,
+    GetType: *const fn (*IDWriteFontFace) callconv(WINAPI) DWRITE_FONT_FACE_TYPE,
     GetFiles: *const fn () callconv(WINAPI) HRESULT, // Placeholder
-    GetIndex: *const fn (*c.IDWriteFontFace) callconv(WINAPI) u32,
-    GetSimulations: *const fn (*c.IDWriteFontFace) callconv(WINAPI) c.DWRITE_FONT_SIMULATIONS,
-    IsSymbolFont: *const fn (*c.IDWriteFontFace) callconv(WINAPI) BOOL,
-    GetMetrics: *const fn (*c.IDWriteFontFace, *c.DWRITE_FONT_METRICS) callconv(WINAPI) void,
-    GetGlyphCount: *const fn (*c.IDWriteFontFace) callconv(WINAPI) u16,
-    GetDesignGlyphMetrics: *const fn (*c.IDWriteFontFace, [*]const u16, u32, *c.DWRITE_GLYPH_METRICS, BOOL) callconv(WINAPI) HRESULT,
-    GetGlyphIndices: *const fn (*c.IDWriteFontFace, [*]const u32, u32, [*]u16) callconv(WINAPI) HRESULT,
+    GetIndex: *const fn (*IDWriteFontFace) callconv(WINAPI) u32,
+    GetSimulations: *const fn (*IDWriteFontFace) callconv(WINAPI) DWRITE_FONT_SIMULATIONS,
+    IsSymbolFont: *const fn (*IDWriteFontFace) callconv(WINAPI) BOOL,
+    GetMetrics: *const fn (*IDWriteFontFace, *DWRITE_FONT_METRICS) callconv(WINAPI) void,
+    GetGlyphCount: *const fn (*IDWriteFontFace) callconv(WINAPI) u16,
+    GetDesignGlyphMetrics: *const fn (*IDWriteFontFace, [*]const u16, u32, *DWRITE_GLYPH_METRICS, BOOL) callconv(WINAPI) HRESULT,
+    GetGlyphIndices: *const fn (*IDWriteFontFace, [*]const u32, u32, [*]u16) callconv(WINAPI) HRESULT,
     TryGetFontTable: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     ReleaseFontTable: *const fn () callconv(WINAPI) void, // Placeholder
-    GetGlyphRunOutline: *const fn (*c.IDWriteFontFace, f32, [*]const u16, ?[*]const f32, ?[*]const c.DWRITE_GLYPH_OFFSET, u32, BOOL, BOOL, *c.ID2D1SimplifiedGeometrySink) callconv(WINAPI) HRESULT,
+    GetGlyphRunOutline: *const fn (*IDWriteFontFace, f32, [*]const u16, ?[*]const f32, ?[*]const DWRITE_GLYPH_OFFSET, u32, BOOL, BOOL, *ID2D1SimplifiedGeometrySink) callconv(WINAPI) HRESULT,
     GetRecommendedRenderingMode: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     GetGdiCompatibleMetrics: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     GetGdiCompatibleGlyphMetrics: *const fn () callconv(WINAPI) HRESULT, // Placeholder
@@ -1506,13 +1506,13 @@ pub const IDWriteFontFace_VTable = extern struct {
 // ID2D1Factory methods
 pub const ID2D1Factory_VTable = extern struct {
     // IUnknown methods
-    QueryInterface: *const fn (*c.ID2D1Factory, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
-    AddRef: *const fn (*c.ID2D1Factory) callconv(WINAPI) u32,
-    Release: *const fn (*c.ID2D1Factory) callconv(WINAPI) u32,
+    QueryInterface: *const fn (*ID2D1Factory, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
+    AddRef: *const fn (*ID2D1Factory) callconv(WINAPI) u32,
+    Release: *const fn (*ID2D1Factory) callconv(WINAPI) u32,
 
     // ID2D1Factory methods (simplified)
-    ReloadSystemMetrics: *const fn (*c.ID2D1Factory) callconv(WINAPI) HRESULT,
-    GetDesktopDpi: *const fn (*c.ID2D1Factory, *f32, *f32) callconv(WINAPI) void,
+    ReloadSystemMetrics: *const fn (*ID2D1Factory) callconv(WINAPI) HRESULT,
+    GetDesktopDpi: *const fn (*ID2D1Factory, *f32, *f32) callconv(WINAPI) void,
     CreateRectangleGeometry: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     CreateRoundedRectangleGeometry: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     CreateEllipseGeometry: *const fn () callconv(WINAPI) HRESULT, // Placeholder
@@ -1524,34 +1524,34 @@ pub const ID2D1Factory_VTable = extern struct {
     CreateWicBitmapRenderTarget: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     CreateHwndRenderTarget: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     CreateDxgiSurfaceRenderTarget: *const fn () callconv(WINAPI) HRESULT, // Placeholder
-    CreateDCRenderTarget: *const fn (*c.ID2D1Factory, *const c.D2D1_RENDER_TARGET_PROPERTIES, *?*c.ID2D1RenderTarget) callconv(WINAPI) HRESULT,
+    CreateDCRenderTarget: *const fn (*ID2D1Factory, *const D2D1_RENDER_TARGET_PROPERTIES, *?*ID2D1RenderTarget) callconv(WINAPI) HRESULT,
 };
 
 // ID2D1RenderTarget methods
 pub const ID2D1RenderTarget_VTable = extern struct {
     // IUnknown methods
-    QueryInterface: *const fn (*c.ID2D1RenderTarget, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
-    AddRef: *const fn (*c.ID2D1RenderTarget) callconv(WINAPI) u32,
-    Release: *const fn (*c.ID2D1RenderTarget) callconv(WINAPI) u32,
+    QueryInterface: *const fn (*ID2D1RenderTarget, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
+    AddRef: *const fn (*ID2D1RenderTarget) callconv(WINAPI) u32,
+    Release: *const fn (*ID2D1RenderTarget) callconv(WINAPI) u32,
 
     // ID2D1Resource methods
-    GetFactory: *const fn (*c.ID2D1RenderTarget, *?*c.ID2D1Factory) callconv(WINAPI) void,
+    GetFactory: *const fn (*ID2D1RenderTarget, *?*ID2D1Factory) callconv(WINAPI) void,
 
     // ID2D1RenderTarget methods (simplified)
-    CreateBitmap: *const fn (*c.ID2D1RenderTarget, c.D2D1_SIZE_U, ?*const anyopaque, u32, *const c.D2D1_BITMAP_PROPERTIES, *?*c.ID2D1Bitmap) callconv(WINAPI) HRESULT,
+    CreateBitmap: *const fn (*ID2D1RenderTarget, D2D1_SIZE_U, ?*const anyopaque, u32, *const D2D1_BITMAP_PROPERTIES, *?*ID2D1Bitmap) callconv(WINAPI) HRESULT,
     CreateBitmapFromWicBitmap: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     CreateSharedBitmap: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     CreateBitmapBrush: *const fn () callconv(WINAPI) HRESULT, // Placeholder
-    CreateSolidColorBrush: *const fn (*c.ID2D1RenderTarget, *const c.D2D1_COLOR_F, ?*const anyopaque, *?*c.ID2D1SolidColorBrush) callconv(WINAPI) HRESULT,
+    CreateSolidColorBrush: *const fn (*ID2D1RenderTarget, *const D2D1_COLOR_F, ?*const anyopaque, *?*ID2D1SolidColorBrush) callconv(WINAPI) HRESULT,
     CreateGradientStopCollection: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     CreateLinearGradientBrush: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     CreateRadialGradientBrush: *const fn () callconv(WINAPI) HRESULT, // Placeholder
-    CreateCompatibleRenderTarget: *const fn (*c.ID2D1RenderTarget, ?*const c.D2D1_SIZE_F, ?*const c.D2D1_SIZE_U, ?*const c.D2D1_PIXEL_FORMAT, c.D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, *?*c.ID2D1BitmapRenderTarget) callconv(WINAPI) HRESULT,
+    CreateCompatibleRenderTarget: *const fn (*ID2D1RenderTarget, ?*const D2D1_SIZE_F, ?*const D2D1_SIZE_U, ?*const D2D1_PIXEL_FORMAT, D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, *?*ID2D1BitmapRenderTarget) callconv(WINAPI) HRESULT,
     CreateLayer: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     CreateMesh: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     DrawLine: *const fn () callconv(WINAPI) void, // Placeholder
     DrawRectangle: *const fn () callconv(WINAPI) void, // Placeholder
-    FillRectangle: *const fn (*c.ID2D1RenderTarget, *const c.D2D1_RECT_F, *c.ID2D1Brush) callconv(WINAPI) void,
+    FillRectangle: *const fn (*ID2D1RenderTarget, *const D2D1_RECT_F, *ID2D1Brush) callconv(WINAPI) void,
     DrawRoundedRectangle: *const fn () callconv(WINAPI) void, // Placeholder
     FillRoundedRectangle: *const fn () callconv(WINAPI) void, // Placeholder
     DrawEllipse: *const fn () callconv(WINAPI) void, // Placeholder
@@ -1563,7 +1563,7 @@ pub const ID2D1RenderTarget_VTable = extern struct {
     DrawBitmap: *const fn () callconv(WINAPI) void, // Placeholder
     DrawText: *const fn () callconv(WINAPI) void, // Placeholder
     DrawTextLayout: *const fn () callconv(WINAPI) void, // Placeholder
-    DrawGlyphRun: *const fn (*c.ID2D1RenderTarget, c.D2D1_POINT_2F, *const c.DWRITE_GLYPH_RUN, *c.ID2D1Brush, c.DWRITE_MEASURING_MODE) callconv(WINAPI) void,
+    DrawGlyphRun: *const fn (*ID2D1RenderTarget, D2D1_POINT_2F, *const DWRITE_GLYPH_RUN, *ID2D1Brush, DWRITE_MEASURING_MODE) callconv(WINAPI) void,
     SetTransform: *const fn () callconv(WINAPI) void, // Placeholder
     GetTransform: *const fn () callconv(WINAPI) void, // Placeholder
     SetAntialiasMode: *const fn () callconv(WINAPI) void, // Placeholder
@@ -1576,21 +1576,21 @@ pub const ID2D1RenderTarget_VTable = extern struct {
     GetTags: *const fn () callconv(WINAPI) void, // Placeholder
     PushLayer: *const fn () callconv(WINAPI) void, // Placeholder
     PopLayer: *const fn () callconv(WINAPI) void, // Placeholder
-    Flush: *const fn (*c.ID2D1RenderTarget, ?*u64, ?*u64) callconv(WINAPI) HRESULT,
+    Flush: *const fn (*ID2D1RenderTarget, ?*u64, ?*u64) callconv(WINAPI) HRESULT,
     SaveDrawingState: *const fn () callconv(WINAPI) void, // Placeholder
     RestoreDrawingState: *const fn () callconv(WINAPI) void, // Placeholder
     PushAxisAlignedClip: *const fn () callconv(WINAPI) void, // Placeholder
     PopAxisAlignedClip: *const fn () callconv(WINAPI) void, // Placeholder
-    Clear: *const fn (*c.ID2D1RenderTarget, ?*const c.D2D1_COLOR_F) callconv(WINAPI) void,
-    BeginDraw: *const fn (*c.ID2D1RenderTarget) callconv(WINAPI) void,
-    EndDraw: *const fn (*c.ID2D1RenderTarget, ?*u64, ?*u64) callconv(WINAPI) HRESULT,
-    GetPixelFormat: *const fn (*c.ID2D1RenderTarget) callconv(WINAPI) c.D2D1_PIXEL_FORMAT,
-    SetDpi: *const fn (*c.ID2D1RenderTarget, f32, f32) callconv(WINAPI) void,
-    GetDpi: *const fn (*c.ID2D1RenderTarget, *f32, *f32) callconv(WINAPI) void,
-    GetSize: *const fn (*c.ID2D1RenderTarget) callconv(WINAPI) c.D2D1_SIZE_F,
-    GetPixelSize: *const fn (*c.ID2D1RenderTarget) callconv(WINAPI) c.D2D1_SIZE_U,
-    GetMaximumBitmapSize: *const fn (*c.ID2D1RenderTarget) callconv(WINAPI) u32,
-    IsSupported: *const fn (*c.ID2D1RenderTarget, *const c.D2D1_RENDER_TARGET_PROPERTIES) callconv(WINAPI) BOOL,
+    Clear: *const fn (*ID2D1RenderTarget, ?*const D2D1_COLOR_F) callconv(WINAPI) void,
+    BeginDraw: *const fn (*ID2D1RenderTarget) callconv(WINAPI) void,
+    EndDraw: *const fn (*ID2D1RenderTarget, ?*u64, ?*u64) callconv(WINAPI) HRESULT,
+    GetPixelFormat: *const fn (*ID2D1RenderTarget) callconv(WINAPI) D2D1_PIXEL_FORMAT,
+    SetDpi: *const fn (*ID2D1RenderTarget, f32, f32) callconv(WINAPI) void,
+    GetDpi: *const fn (*ID2D1RenderTarget, *f32, *f32) callconv(WINAPI) void,
+    GetSize: *const fn (*ID2D1RenderTarget) callconv(WINAPI) D2D1_SIZE_F,
+    GetPixelSize: *const fn (*ID2D1RenderTarget) callconv(WINAPI) D2D1_SIZE_U,
+    GetMaximumBitmapSize: *const fn (*ID2D1RenderTarget) callconv(WINAPI) u32,
+    IsSupported: *const fn (*ID2D1RenderTarget, *const D2D1_RENDER_TARGET_PROPERTIES) callconv(WINAPI) BOOL,
 };
 
 // ID2D1BitmapRenderTarget methods (inherits from ID2D1RenderTarget)
@@ -1599,27 +1599,27 @@ pub const ID2D1BitmapRenderTarget_VTable = extern struct {
     render_target: ID2D1RenderTarget_VTable,
 
     // ID2D1BitmapRenderTarget specific methods
-    GetBitmap: *const fn (*c.ID2D1BitmapRenderTarget, *?*c.ID2D1Bitmap) callconv(WINAPI) HRESULT,
+    GetBitmap: *const fn (*ID2D1BitmapRenderTarget, *?*ID2D1Bitmap) callconv(WINAPI) HRESULT,
 };
 
 // ID2D1Bitmap methods
 pub const ID2D1Bitmap_VTable = extern struct {
     // IUnknown methods
-    QueryInterface: *const fn (*c.ID2D1Bitmap, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
-    AddRef: *const fn (*c.ID2D1Bitmap) callconv(WINAPI) u32,
-    Release: *const fn (*c.ID2D1Bitmap) callconv(WINAPI) u32,
+    QueryInterface: *const fn (*ID2D1Bitmap, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
+    AddRef: *const fn (*ID2D1Bitmap) callconv(WINAPI) u32,
+    Release: *const fn (*ID2D1Bitmap) callconv(WINAPI) u32,
 
     // ID2D1Resource methods
-    GetFactory: *const fn (*c.ID2D1Bitmap, *?*c.ID2D1Factory) callconv(WINAPI) void,
+    GetFactory: *const fn (*ID2D1Bitmap, *?*ID2D1Factory) callconv(WINAPI) void,
 
     // ID2D1Bitmap methods
-    GetSize: *const fn (*c.ID2D1Bitmap) callconv(WINAPI) c.D2D1_SIZE_F,
-    GetPixelSize: *const fn (*c.ID2D1Bitmap) callconv(WINAPI) c.D2D1_SIZE_U,
-    GetPixelFormat: *const fn (*c.ID2D1Bitmap) callconv(WINAPI) c.D2D1_PIXEL_FORMAT,
-    GetDpi: *const fn (*c.ID2D1Bitmap, *f32, *f32) callconv(WINAPI) void,
+    GetSize: *const fn (*ID2D1Bitmap) callconv(WINAPI) D2D1_SIZE_F,
+    GetPixelSize: *const fn (*ID2D1Bitmap) callconv(WINAPI) D2D1_SIZE_U,
+    GetPixelFormat: *const fn (*ID2D1Bitmap) callconv(WINAPI) D2D1_PIXEL_FORMAT,
+    GetDpi: *const fn (*ID2D1Bitmap, *f32, *f32) callconv(WINAPI) void,
     CopyFromBitmap: *const fn () callconv(WINAPI) HRESULT, // Placeholder
-    CopyFromRenderTarget: *const fn (*c.ID2D1Bitmap, ?*const c.D2D1_POINT_2U, *c.ID2D1RenderTarget, ?*const c.D2D1_RECT_U) callconv(WINAPI) HRESULT,
-    CopyFromMemory: *const fn (*c.ID2D1Bitmap, ?*const c.D2D1_RECT_U, *const anyopaque, u32) callconv(WINAPI) HRESULT,
+    CopyFromRenderTarget: *const fn (*ID2D1Bitmap, ?*const D2D1_POINT_2U, *ID2D1RenderTarget, ?*const D2D1_RECT_U) callconv(WINAPI) HRESULT,
+    CopyFromMemory: *const fn (*ID2D1Bitmap, ?*const D2D1_RECT_U, *const anyopaque, u32) callconv(WINAPI) HRESULT,
 };
 
 // Additional Direct2D types
@@ -1643,72 +1643,72 @@ pub const D2D1_RECT_U = extern struct {
 pub const ID2D1SimplifiedGeometrySink = opaque {};
 
 // Helper functions for COM interface calls
-pub inline fn IDWriteFontFace_GetGlyphIndices(self: *c.IDWriteFontFace, codepoints: [*]const u32, codepoint_count: u32, glyph_indices: [*]u16) HRESULT {
+pub inline fn IDWriteFontFace_GetGlyphIndices(self: *IDWriteFontFace, codepoints: [*]const u32, codepoint_count: u32, glyph_indices: [*]u16) HRESULT {
     const vtable: *const IDWriteFontFace_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetGlyphIndices(self, codepoints, codepoint_count, glyph_indices);
 }
 
-pub inline fn IDWriteFontFace_GetDesignGlyphMetrics(self: *c.IDWriteFontFace, glyph_indices: [*]const u16, glyph_count: u32, glyph_metrics: *c.DWRITE_GLYPH_METRICS, is_sideways: BOOL) HRESULT {
+pub inline fn IDWriteFontFace_GetDesignGlyphMetrics(self: *IDWriteFontFace, glyph_indices: [*]const u16, glyph_count: u32, glyph_metrics: *c.DWRITE_GLYPH_METRICS, is_sideways: BOOL) HRESULT {
     const vtable: *const IDWriteFontFace_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetDesignGlyphMetrics(self, glyph_indices, glyph_count, glyph_metrics, is_sideways);
 }
 
-pub inline fn IDWriteFontFace_GetMetrics(self: *c.IDWriteFontFace, font_metrics: *c.DWRITE_FONT_METRICS) void {
+pub inline fn IDWriteFontFace_GetMetrics(self: *IDWriteFontFace, font_metrics: *c.DWRITE_FONT_METRICS) void {
     const vtable: *const IDWriteFontFace_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     vtable.GetMetrics(self, font_metrics);
 }
 
-pub inline fn ID2D1Factory_CreateDCRenderTarget(self: *c.ID2D1Factory, render_target_properties: *const c.D2D1_RENDER_TARGET_PROPERTIES, dc_render_target: *?*c.ID2D1RenderTarget) HRESULT {
+pub inline fn ID2D1Factory_CreateDCRenderTarget(self: *ID2D1Factory, render_target_properties: *const D2D1_RENDER_TARGET_PROPERTIES, dc_render_target: *?*ID2D1RenderTarget) HRESULT {
     const vtable: *const ID2D1Factory_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.CreateDCRenderTarget(self, render_target_properties, dc_render_target);
 }
 
-pub inline fn ID2D1RenderTarget_CreateCompatibleRenderTarget(self: *c.ID2D1RenderTarget, desired_size: ?*const c.D2D1_SIZE_F, desired_pixel_size: ?*const c.D2D1_SIZE_U, desired_format: ?*const c.D2D1_PIXEL_FORMAT, options: c.D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, bitmap_render_target: *?*c.ID2D1BitmapRenderTarget) HRESULT {
+pub inline fn ID2D1RenderTarget_CreateCompatibleRenderTarget(self: *ID2D1RenderTarget, desired_size: ?*const D2D1_SIZE_F, desired_pixel_size: ?*const D2D1_SIZE_U, desired_format: ?*const D2D1_PIXEL_FORMAT, options: D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS, bitmap_render_target: *?*ID2D1BitmapRenderTarget) HRESULT {
     const vtable: *const ID2D1RenderTarget_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.CreateCompatibleRenderTarget(self, desired_size, desired_pixel_size, desired_format, options, bitmap_render_target);
 }
 
-pub inline fn ID2D1RenderTarget_CreateSolidColorBrush(self: *c.ID2D1RenderTarget, color: *const c.D2D1_COLOR_F, brush_properties: ?*const anyopaque, solid_color_brush: *?*c.ID2D1SolidColorBrush) HRESULT {
+pub inline fn ID2D1RenderTarget_CreateSolidColorBrush(self: *ID2D1RenderTarget, color: *const D2D1_COLOR_F, brush_properties: ?*const anyopaque, solid_color_brush: *?*ID2D1SolidColorBrush) HRESULT {
     const vtable: *const ID2D1RenderTarget_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.CreateSolidColorBrush(self, color, brush_properties, solid_color_brush);
 }
 
-pub inline fn ID2D1RenderTarget_BeginDraw(self: *c.ID2D1RenderTarget) void {
+pub inline fn ID2D1RenderTarget_BeginDraw(self: *ID2D1RenderTarget) void {
     const vtable: *const ID2D1RenderTarget_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     vtable.BeginDraw(self);
 }
 
-pub inline fn ID2D1RenderTarget_EndDraw(self: *c.ID2D1RenderTarget, tag1: ?*u64, tag2: ?*u64) HRESULT {
+pub inline fn ID2D1RenderTarget_EndDraw(self: *ID2D1RenderTarget, tag1: ?*u64, tag2: ?*u64) HRESULT {
     const vtable: *const ID2D1RenderTarget_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.EndDraw(self, tag1, tag2);
 }
 
-pub inline fn ID2D1RenderTarget_Clear(self: *c.ID2D1RenderTarget, clear_color: ?*const c.D2D1_COLOR_F) void {
+pub inline fn ID2D1RenderTarget_Clear(self: *ID2D1RenderTarget, clear_color: ?*const D2D1_COLOR_F) void {
     const vtable: *const ID2D1RenderTarget_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     vtable.Clear(self, clear_color);
 }
 
-pub inline fn ID2D1RenderTarget_DrawGlyphRun(self: *c.ID2D1RenderTarget, baseline_origin: c.D2D1_POINT_2F, glyph_run: *const c.DWRITE_GLYPH_RUN, foreground_brush: *c.ID2D1Brush, measuring_mode: c.DWRITE_MEASURING_MODE) void {
+pub inline fn ID2D1RenderTarget_DrawGlyphRun(self: *ID2D1RenderTarget, baseline_origin: D2D1_POINT_2F, glyph_run: *const DWRITE_GLYPH_RUN, foreground_brush: *ID2D1Brush, measuring_mode: DWRITE_MEASURING_MODE) void {
     const vtable: *const ID2D1RenderTarget_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     vtable.DrawGlyphRun(self, baseline_origin, glyph_run, foreground_brush, measuring_mode);
 }
 
-pub inline fn ID2D1BitmapRenderTarget_GetBitmap(self: *c.ID2D1BitmapRenderTarget, bitmap: *?*c.ID2D1Bitmap) HRESULT {
+pub inline fn ID2D1BitmapRenderTarget_GetBitmap(self: *ID2D1BitmapRenderTarget, bitmap: *?*ID2D1Bitmap) HRESULT {
     const vtable: *const ID2D1BitmapRenderTarget_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetBitmap(self, bitmap);
 }
 
-pub inline fn ID2D1Bitmap_CopyFromRenderTarget(self: *c.ID2D1Bitmap, dest_point: ?*const c.D2D1_POINT_2U, render_target: *c.ID2D1RenderTarget, src_rect: ?*const c.D2D1_RECT_U) HRESULT {
+pub inline fn ID2D1Bitmap_CopyFromRenderTarget(self: *ID2D1Bitmap, dest_point: ?*const D2D1_POINT_2U, render_target: *ID2D1RenderTarget, src_rect: ?*const D2D1_RECT_U) HRESULT {
     const vtable: *const ID2D1Bitmap_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.CopyFromRenderTarget(self, dest_point, render_target, src_rect);
 }
 
-pub inline fn ID2D1Bitmap_GetPixelSize(self: *c.ID2D1Bitmap) c.D2D1_SIZE_U {
+pub inline fn ID2D1Bitmap_GetPixelSize(self: *ID2D1Bitmap) D2D1_SIZE_U {
     const vtable: *const ID2D1Bitmap_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetPixelSize(self);
 }
 
-pub inline fn ID2D1Bitmap_CopyFromMemory(self: *c.ID2D1Bitmap, dest_rect: ?*const c.D2D1_RECT_U, src_data: *const anyopaque, pitch: u32) HRESULT {
+pub inline fn ID2D1Bitmap_CopyFromMemory(self: *ID2D1Bitmap, dest_rect: ?*const D2D1_RECT_U, src_data: *const anyopaque, pitch: u32) HRESULT {
     const vtable: *const ID2D1Bitmap_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.CopyFromMemory(self, dest_rect, src_data, pitch);
 }
@@ -1716,9 +1716,9 @@ pub inline fn ID2D1Bitmap_CopyFromMemory(self: *c.ID2D1Bitmap, dest_rect: ?*cons
 // IDWriteTextLayout methods
 pub const IDWriteTextLayout_VTable = extern struct {
     // IUnknown methods
-    QueryInterface: *const fn (*c.IDWriteTextLayout, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
-    AddRef: *const fn (*c.IDWriteTextLayout) callconv(WINAPI) u32,
-    Release: *const fn (*c.IDWriteTextLayout) callconv(WINAPI) u32,
+    QueryInterface: *const fn (*IDWriteTextLayout, *const GUID, *?*anyopaque) callconv(WINAPI) HRESULT,
+    AddRef: *const fn (*IDWriteTextLayout) callconv(WINAPI) u32,
+    Release: *const fn (*IDWriteTextLayout) callconv(WINAPI) u32,
 
     // IDWriteTextFormat methods (IDWriteTextLayout inherits from IDWriteTextFormat)
     SetTextAlignment: *const fn () callconv(WINAPI) HRESULT, // Placeholder
@@ -1729,8 +1729,8 @@ pub const IDWriteTextLayout_VTable = extern struct {
     SetIncrementalTabStop: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     SetTrimming: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     SetLineSpacing: *const fn () callconv(WINAPI) HRESULT, // Placeholder
-    GetTextAlignment: *const fn () callconv(WINAPI) c.DWRITE_TEXT_ALIGNMENT, // Placeholder
-    GetParagraphAlignment: *const fn () callconv(WINAPI) c.DWRITE_PARAGRAPH_ALIGNMENT, // Placeholder
+    GetTextAlignment: *const fn () callconv(WINAPI) DWRITE_TEXT_ALIGNMENT, // Placeholder
+    GetParagraphAlignment: *const fn () callconv(WINAPI) DWRITE_PARAGRAPH_ALIGNMENT, // Placeholder
     GetWordWrapping: *const fn () callconv(WINAPI) u32, // Placeholder
     GetReadingDirection: *const fn () callconv(WINAPI) u32, // Placeholder
     GetFlowDirection: *const fn () callconv(WINAPI) u32, // Placeholder
@@ -1740,16 +1740,16 @@ pub const IDWriteTextLayout_VTable = extern struct {
     GetFontCollection: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     GetFontFamilyNameLength: *const fn () callconv(WINAPI) u32, // Placeholder
     GetFontFamilyName: *const fn () callconv(WINAPI) HRESULT, // Placeholder
-    GetFontWeight: *const fn () callconv(WINAPI) c.DWRITE_FONT_WEIGHT, // Placeholder
-    GetFontStyle: *const fn () callconv(WINAPI) c.DWRITE_FONT_STYLE, // Placeholder
-    GetFontStretch: *const fn () callconv(WINAPI) c.DWRITE_FONT_STRETCH, // Placeholder
+    GetFontWeight: *const fn () callconv(WINAPI) DWRITE_FONT_WEIGHT, // Placeholder
+    GetFontStyle: *const fn () callconv(WINAPI) DWRITE_FONT_STYLE, // Placeholder
+    GetFontStretch: *const fn () callconv(WINAPI) DWRITE_FONT_STRETCH, // Placeholder
     GetFontSize: *const fn () callconv(WINAPI) f32, // Placeholder
     GetLocaleNameLength: *const fn () callconv(WINAPI) u32, // Placeholder
     GetLocaleName: *const fn () callconv(WINAPI) HRESULT, // Placeholder
 
     // IDWriteTextLayout methods
-    SetMaxWidth: *const fn (*c.IDWriteTextLayout, f32) callconv(WINAPI) HRESULT,
-    SetMaxHeight: *const fn (*c.IDWriteTextLayout, f32) callconv(WINAPI) HRESULT,
+    SetMaxWidth: *const fn (*IDWriteTextLayout, f32) callconv(WINAPI) HRESULT,
+    SetMaxHeight: *const fn (*IDWriteTextLayout, f32) callconv(WINAPI) HRESULT,
     SetFontCollection: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     SetFontFamilyName: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     SetFontWeight: *const fn () callconv(WINAPI) HRESULT, // Placeholder
@@ -1762,8 +1762,8 @@ pub const IDWriteTextLayout_VTable = extern struct {
     SetInlineObject: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     SetTypography: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     SetLocaleName: *const fn () callconv(WINAPI) HRESULT, // Placeholder
-    GetMaxWidth: *const fn (*c.IDWriteTextLayout) callconv(WINAPI) f32,
-    GetMaxHeight: *const fn (*c.IDWriteTextLayout) callconv(WINAPI) f32,
+    GetMaxWidth: *const fn (*IDWriteTextLayout) callconv(WINAPI) f32,
+    GetMaxHeight: *const fn (*IDWriteTextLayout) callconv(WINAPI) f32,
     GetFontCollectionAt: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     GetFontFamilyNameLengthAt: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     GetFontFamilyNameAt: *const fn () callconv(WINAPI) HRESULT, // Placeholder
@@ -1782,7 +1782,7 @@ pub const IDWriteTextLayout_VTable = extern struct {
     GetLineMetrics: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     GetMetrics: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     GetOverhangMetrics: *const fn () callconv(WINAPI) HRESULT, // Placeholder
-    GetClusterMetrics: *const fn (*c.IDWriteTextLayout, ?[*]c.DWRITE_CLUSTER_METRICS, u32, *u32) callconv(WINAPI) HRESULT,
+    GetClusterMetrics: *const fn (*IDWriteTextLayout, ?[*]DWRITE_CLUSTER_METRICS, u32, *u32) callconv(WINAPI) HRESULT,
     DetermineMinWidth: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     HitTestPoint: *const fn () callconv(WINAPI) HRESULT, // Placeholder
     HitTestTextPosition: *const fn () callconv(WINAPI) HRESULT, // Placeholder
@@ -1802,7 +1802,7 @@ pub const DWRITE_CLUSTER_METRICS = extern struct {
 };
 
 // Helper functions for IDWriteTextLayout
-pub inline fn IDWriteFactory_CreateTextLayout(self: *c.IDWriteFactory, string: [*]const u16, string_length: u32, text_format: *c.IDWriteTextFormat, max_width: f32, max_height: f32, text_layout: *?*c.IDWriteTextLayout) HRESULT {
+pub inline fn IDWriteFactory_CreateTextLayout(self: *IDWriteFactory, string: [*]const u16, string_length: u32, text_format: *IDWriteTextFormat, max_width: f32, max_height: f32, text_layout: *?*IDWriteTextLayout) HRESULT {
     const vtable: *const IDWriteFactory_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     // Note: This is a simplified call - the actual CreateTextLayout method would be at a different position
     // For now, we'll return an error to indicate this needs proper implementation
@@ -1813,10 +1813,10 @@ pub inline fn IDWriteFactory_CreateTextLayout(self: *c.IDWriteFactory, string: [
     _ = max_width;
     _ = max_height;
     _ = text_layout;
-    return c.E_NOTIMPL;
+    return E_NOTIMPL;
 }
 
-pub inline fn IDWriteTextLayout_GetClusterMetrics(self: *c.IDWriteTextLayout, cluster_metrics: ?[*]c.DWRITE_CLUSTER_METRICS, max_cluster_count: u32, actual_cluster_count: *u32) HRESULT {
+pub inline fn IDWriteTextLayout_GetClusterMetrics(self: *IDWriteTextLayout, cluster_metrics: ?[*]DWRITE_CLUSTER_METRICS, max_cluster_count: u32, actual_cluster_count: *u32) HRESULT {
     const vtable: *const IDWriteTextLayout_VTable = @ptrCast(@as(*const *const anyopaque, @ptrCast(self)).*);
     return vtable.GetClusterMetrics(self, cluster_metrics, max_cluster_count, actual_cluster_count);
 }
@@ -1867,25 +1867,25 @@ pub const D3D11_TEX2D_SRV = extern struct {
 };
 
 // Additional D3D11 interface method helpers
-pub inline fn ID3D11Device_CreateTexture2D(self: *c.ID3D11Device, desc: *const c.D3D11_TEXTURE2D_DESC, initial_data: ?*const anyopaque, texture: *?*c.ID3D11Texture2D) HRESULT {
+pub inline fn ID3D11Device_CreateTexture2D(self: *ID3D11Device, desc: *const D3D11_TEXTURE2D_DESC, initial_data: ?*const anyopaque, texture: *?*ID3D11Texture2D) HRESULT {
     // This is a simplified implementation - in reality we'd need the full vtable
     _ = self;
     _ = desc;
     _ = initial_data;
     _ = texture;
-    return c.E_NOTIMPL;
+    return E_NOTIMPL;
 }
 
-pub inline fn ID3D11Device_CreateShaderResourceView(self: *c.ID3D11Device, resource: *anyopaque, desc: ?*const c.D3D11_SHADER_RESOURCE_VIEW_DESC, srv: *?*c.ID3D11ShaderResourceView) HRESULT {
+pub inline fn ID3D11Device_CreateShaderResourceView(self: *ID3D11Device, resource: *anyopaque, desc: ?*const D3D11_SHADER_RESOURCE_VIEW_DESC, srv: *?*ID3D11ShaderResourceView) HRESULT {
     // This is a simplified implementation - in reality we'd need the full vtable
     _ = self;
     _ = resource;
     _ = desc;
     _ = srv;
-    return c.E_NOTIMPL;
+    return E_NOTIMPL;
 }
 
-pub inline fn ID3D11DeviceContext_Map(self: *c.ID3D11DeviceContext, resource: *anyopaque, subresource: u32, map_type: c.D3D11_MAP, map_flags: u32, mapped_resource: *c.D3D11_MAPPED_SUBRESOURCE) HRESULT {
+pub inline fn ID3D11DeviceContext_Map(self: *ID3D11DeviceContext, resource: *anyopaque, subresource: u32, map_type: D3D11_MAP, map_flags: u32, mapped_resource: *D3D11_MAPPED_SUBRESOURCE) HRESULT {
     // This is a simplified implementation - in reality we'd need the full vtable
     _ = self;
     _ = resource;
@@ -1893,24 +1893,24 @@ pub inline fn ID3D11DeviceContext_Map(self: *c.ID3D11DeviceContext, resource: *a
     _ = map_type;
     _ = map_flags;
     _ = mapped_resource;
-    return c.E_NOTIMPL;
+    return E_NOTIMPL;
 }
 
-pub inline fn ID3D11DeviceContext_Unmap(self: *c.ID3D11DeviceContext, resource: *anyopaque, subresource: u32) void {
+pub inline fn ID3D11DeviceContext_Unmap(self: *ID3D11DeviceContext, resource: *anyopaque, subresource: u32) void {
     // This is a simplified implementation - in reality we'd need the full vtable
     _ = self;
     _ = resource;
     _ = subresource;
 }
 
-pub inline fn ID3D11DeviceContext_CopyResource(self: *c.ID3D11DeviceContext, dst_resource: *anyopaque, src_resource: *anyopaque) void {
+pub inline fn ID3D11DeviceContext_CopyResource(self: *ID3D11DeviceContext, dst_resource: *anyopaque, src_resource: *anyopaque) void {
     // This is a simplified implementation - in reality we'd need the full vtable
     _ = self;
     _ = dst_resource;
     _ = src_resource;
 }
 
-pub inline fn ID3D11DeviceContext_UpdateSubresource(self: *c.ID3D11DeviceContext, dst_resource: *anyopaque, dst_subresource: u32, dst_box: ?*const anyopaque, src_data: *const anyopaque, src_row_pitch: u32, src_depth_pitch: u32) void {
+pub inline fn ID3D11DeviceContext_UpdateSubresource(self: *ID3D11DeviceContext, dst_resource: *anyopaque, dst_subresource: u32, dst_box: ?*const anyopaque, src_data: *const anyopaque, src_row_pitch: u32, src_depth_pitch: u32) void {
     // This is a simplified implementation - in reality we'd need the full vtable
     _ = self;
     _ = dst_resource;
@@ -1921,7 +1921,7 @@ pub inline fn ID3D11DeviceContext_UpdateSubresource(self: *c.ID3D11DeviceContext
     _ = src_depth_pitch;
 }
 
-pub inline fn ID3D11DeviceContext_CopySubresourceRegion(self: *c.ID3D11DeviceContext, dst_resource: *anyopaque, dst_subresource: u32, dst_x: u32, dst_y: u32, dst_z: u32, src_resource: *anyopaque, src_subresource: u32, src_box: ?*const anyopaque) void {
+pub inline fn ID3D11DeviceContext_CopySubresourceRegion(self: *ID3D11DeviceContext, dst_resource: *anyopaque, dst_subresource: u32, dst_x: u32, dst_y: u32, dst_z: u32, src_resource: *anyopaque, src_subresource: u32, src_box: ?*const anyopaque) void {
     // This is a simplified implementation - in reality we'd need the full vtable
     _ = self;
     _ = dst_resource;
@@ -1943,3 +1943,173 @@ pub const D3D11_BOX = extern struct {
     bottom: u32,
     back: u32,
 };
+
+
+// System Information APIs
+pub const OSVERSIONINFOEXW = extern struct {
+    dwOSVersionInfoSize: DWORD,
+    dwMajorVersion: DWORD,
+    dwMinorVersion: DWORD,
+    dwBuildNumber: DWORD,
+    dwPlatformId: DWORD,
+    szCSDVersion: [128]u16,
+    wServicePackMajor: u16,
+    wServicePackMinor: u16,
+    wSuiteMask: u16,
+    wProductType: u8,
+    wReserved: u8,
+};
+
+pub const NTSTATUS = i32;
+
+pub extern "kernel32" fn GetVersionExW(lpVersionInformation: *OSVERSIONINFOEXW) callconv(WINAPI) BOOL;
+pub extern "kernel32" fn GetModuleHandleW(lpModuleName: ?[*:0]const u16) callconv(WINAPI) ?HINSTANCE;
+pub extern "kernel32" fn GetProcAddress(hModule: HINSTANCE, lpProcName: [*:0]const u8) callconv(WINAPI) ?*const anyopaque;
+
+pub const SYSTEM_INFO = extern struct {
+    wProcessorArchitecture: u16,
+    wReserved: u16,
+    dwPageSize: DWORD,
+    lpMinimumApplicationAddress: ?*anyopaque,
+    lpMaximumApplicationAddress: ?*anyopaque,
+    dwActiveProcessorMask: usize,
+    dwNumberOfProcessors: DWORD,
+    dwProcessorType: DWORD,
+    dwAllocationGranularity: DWORD,
+    wProcessorLevel: u16,
+    wProcessorRevision: u16,
+};
+
+pub const PROCESSOR_ARCHITECTURE_AMD64 = 9;
+pub const PROCESSOR_ARCHITECTURE_ARM64 = 12;
+pub const PROCESSOR_ARCHITECTURE_INTEL = 0;
+pub const PROCESSOR_ARCHITECTURE_ARM = 5;
+
+pub extern "kernel32" fn GetSystemInfo(lpSystemInfo: *SYSTEM_INFO) callconv(WINAPI) void;
+
+pub const MEMORYSTATUSEX = extern struct {
+    dwLength: DWORD,
+    dwMemoryLoad: DWORD,
+    ullTotalPhys: u64,
+    ullAvailPhys: u64,
+    ullTotalPageFile: u64,
+    ullAvailPageFile: u64,
+    ullTotalVirtual: u64,
+    ullAvailVirtual: u64,
+    ullAvailExtendedVirtual: u64,
+};
+
+pub extern "kernel32" fn GlobalMemoryStatusEx(lpBuffer: *MEMORYSTATUSEX) callconv(WINAPI) BOOL;
+
+
+// Debugging and Crash Reporting APIs
+pub const EXCEPTION_RECORD = extern struct {
+    ExceptionCode: DWORD,
+    ExceptionFlags: DWORD,
+    ExceptionRecord: ?*EXCEPTION_RECORD,
+    ExceptionAddress: ?*anyopaque,
+    NumberParameters: DWORD,
+    ExceptionInformation: [15]usize,
+};
+
+pub const CONTEXT = opaque {};
+
+pub const EXCEPTION_POINTERS = extern struct {
+    ExceptionRecord: *EXCEPTION_RECORD,
+    ContextRecord: *CONTEXT,
+};
+
+pub const LONG = i32;
+pub const EXCEPTION_CONTINUE_SEARCH = 0;
+pub const EXCEPTION_EXECUTE_HANDLER = 1;
+pub const EXCEPTION_CONTINUE_EXECUTION = -1;
+
+pub const MINIDUMP_TYPE = u32;
+pub const MiniDumpNormal = 0x00000000;
+pub const MiniDumpWithDataSegs = 0x00000001;
+pub const MiniDumpWithFullMemory = 0x00000002;
+pub const MiniDumpWithHandleData = 0x00000004;
+pub const MiniDumpFilterMemory = 0x00000008;
+pub const MiniDumpScanMemory = 0x00000010;
+
+pub const MINIDUMP_EXCEPTION_INFORMATION = extern struct {
+    ThreadId: DWORD,
+    ExceptionPointers: *EXCEPTION_POINTERS,
+    ClientPointers: BOOL,
+};
+
+pub extern "kernel32" fn SetUnhandledExceptionFilter(
+    lpTopLevelExceptionFilter: ?*const fn (*EXCEPTION_POINTERS) callconv(.C) LONG,
+) callconv(WINAPI) ?*const fn (*EXCEPTION_POINTERS) callconv(.C) LONG;
+
+pub extern "dbghelp" fn MiniDumpWriteDump(
+    hProcess: HANDLE,
+    ProcessId: DWORD,
+    hFile: HANDLE,
+    DumpType: MINIDUMP_TYPE,
+    ExceptionParam: ?*MINIDUMP_EXCEPTION_INFORMATION,
+    UserStreamParam: ?*anyopaque,
+    CallbackParam: ?*anyopaque,
+) callconv(WINAPI) BOOL;
+
+pub extern "kernel32" fn GetCurrentProcess() callconv(WINAPI) HANDLE;
+pub extern "kernel32" fn GetCurrentProcessId() callconv(WINAPI) DWORD;
+pub extern "kernel32" fn GetCurrentThreadId() callconv(WINAPI) DWORD;
+
+// File creation constants
+pub const GENERIC_WRITE = 0x40000000;
+pub const CREATE_ALWAYS = 2;
+pub const FILE_ATTRIBUTE_NORMAL = 0x00000080;
+pub const INVALID_HANDLE_VALUE = @as(HANDLE, @ptrFromInt(@as(usize, @bitCast(@as(isize, -1)))));
+
+pub extern "kernel32" fn CreateFileW(
+    lpFileName: [*:0]const u16,
+    dwDesiredAccess: DWORD,
+    dwShareMode: DWORD,
+    lpSecurityAttributes: ?*anyopaque,
+    dwCreationDisposition: DWORD,
+    dwFlagsAndAttributes: DWORD,
+    hTemplateFile: ?HANDLE,
+) callconv(WINAPI) HANDLE;
+
+pub extern "kernel32" fn CloseHandle(hObject: HANDLE) callconv(WINAPI) BOOL;
+
+
+// Message Box APIs
+pub const MB_OK = 0x00000000;
+pub const MB_OKCANCEL = 0x00000001;
+pub const MB_YESNO = 0x00000004;
+pub const MB_YESNOCANCEL = 0x00000003;
+pub const MB_RETRYCANCEL = 0x00000005;
+
+pub const MB_ICONERROR = 0x00000010;
+pub const MB_ICONWARNING = 0x00000030;
+pub const MB_ICONINFORMATION = 0x00000040;
+pub const MB_ICONQUESTION = 0x00000020;
+
+pub const IDOK = 1;
+pub const IDCANCEL = 2;
+pub const IDABORT = 3;
+pub const IDRETRY = 4;
+pub const IDIGNORE = 5;
+pub const IDYES = 6;
+pub const IDNO = 7;
+
+pub extern "user32" fn MessageBoxW(
+    hWnd: ?HWND,
+    lpText: [*:0]const u16,
+    lpCaption: [*:0]const u16,
+    uType: UINT,
+) callconv(WINAPI) c_int;
+
+// Shell APIs
+pub const SW_SHOWNORMAL = 1;
+
+pub extern "shell32" fn ShellExecuteW(
+    hwnd: ?HWND,
+    lpOperation: [*:0]const u16,
+    lpFile: [*:0]const u16,
+    lpParameters: ?[*:0]const u16,
+    lpDirectory: ?[*:0]const u16,
+    nShowCmd: c_int,
+) callconv(WINAPI) ?*anyopaque;

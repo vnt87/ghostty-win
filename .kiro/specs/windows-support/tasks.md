@@ -382,106 +382,157 @@
     - Apply modern window styling
     - _Requirements: 11.5_
 
-- [ ] 14. Implement Windows installer
-  - [ ] 14.1 Create WiX installer project
-    - Set up WiX Toolset configuration
-    - Define installer structure and components
-    - Configure installation directory (%PROGRAMFILES%\Ghostty)
-    - _Requirements: 10.1, 10.2_
+- [ ] 14. Stabilize and fix Windows CI build
+  - [x] 14.1 Fix Windows build errors
 
-  - [ ] 14.2 Implement installer features
-    - Create Start Menu shortcuts
-    - Add optional PATH registration
-    - Register file associations (optional)
-    - Create uninstaller
-    - _Requirements: 10.3, 10.4, 10.6_
 
-  - [ ] 14.3 Implement Windows Terminal integration
-    - Register Ghostty in Windows Terminal profiles
-    - Add Ghostty as terminal provider option
-    - _Requirements: 10.5_
 
-- [ ] 15. Implement diagnostics and crash reporting
-  - [ ] 15.1 Implement Windows error logging
-    - Create Windows-specific log file paths
-    - Use Windows event logging APIs
-    - Include Windows version in logs
-    - _Requirements: 12.2, 12.5_
+    - Review build.log output from CI to identify compilation errors
+    - Fix any missing dependencies or linker issues
+    - Ensure all Windows-specific code compiles without errors
+    - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5_
 
-  - [ ] 15.2 Implement crash report generation
-    - Use Windows debugging APIs (MiniDumpWriteDump)
-    - Generate crash dumps on unhandled exceptions
-    - Include system information in crash reports
-    - _Requirements: 12.3_
-
-  - [ ] 15.3 Implement error dialogs
-    - Create Windows-native error dialogs using MessageBoxW
-    - Display critical errors to user
-    - Provide actionable error messages
-    - _Requirements: 12.4_
-
-- [ ] 16. Performance optimization
-  - [ ] 16.1 Implement dirty region tracking
-    - Track which terminal cells have changed
-    - Only update changed regions in renderer
-    - Minimize GPU uploads
-    - _Requirements: 13.2_
-
-  - [ ] 16.2 Implement threading optimizations
-    - Use Windows thread pool APIs
-    - Optimize I/O thread performance
-    - Minimize thread synchronization overhead
-    - _Requirements: 13.1_
-
-  - [ ] 16.3 Implement memory optimizations
-    - Pool and reuse allocations
-    - Implement glyph atlas eviction
-    - Respond to memory pressure notifications
-    - _Requirements: 13.2, 13.4_
-
-  - [ ] 16.4 Implement idle optimizations
-    - Reduce rendering frequency when idle
-    - Release GPU resources when minimized
-    - Minimize CPU usage when no output
-    - _Requirements: 13.3, 13.5_
-
-- [ ] 17. Testing and validation
-  - [ ] 17.1 Create Windows-specific unit tests
-    - Write tests for PTY operations
-    - Write tests for input handling
-    - Write tests for font loading
-    - Write tests for renderer initialization
-    - Configure tests to run on Windows CI
+  - [ ] 14.2 Fix Windows test failures
+    - Run `zig build test` on Windows and identify failing tests
+    - Fix platform-specific test issues
+    - Ensure all core tests pass on Windows
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5_
 
-  - [ ] 17.2 Create integration tests
+  - [ ] 14.3 Remove continue-on-error from Windows CI
+    - Once builds and tests are stable, remove `continue-on-error: true` flag
+    - Make Windows builds a required check
+    - _Requirements: 14.5_
+
+- [ ] 15. Testing and validation
+  - [ ] 15.1 Create Windows-specific unit tests
+    - Write tests for PTY operations (ConPTY creation, process spawning, I/O)
+    - Write tests for input handling (keyboard, mouse, IME)
+    - Write tests for font loading and enumeration
+    - Write tests for renderer initialization
+    - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5_
+
+  - [ ] 15.2 Create integration tests
     - Write end-to-end shell tests (PowerShell, cmd, WSL)
     - Write rendering validation tests
     - Write configuration loading tests
+    - Test window lifecycle (create, resize, minimize, close)
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5_
 
-  - [ ] 17.3 Set up Windows CI pipeline
-    - Configure GitHub Actions for Windows builds
-    - Run tests on Windows 10 and Windows 11
-    - Generate build artifacts
-    - _Requirements: 14.5_
+  - [ ] 15.3 Manual testing on Windows 10 and 11
+    - Test on Windows 10 (various builds)
+    - Test on Windows 11
+    - Test with various fonts and DPI settings
+    - Test with PowerShell, cmd, and WSL
+    - Document any platform-specific issues
+    - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5_
 
-- [x] 18. Documentation and polish
-  - [x] 18.1 Write Windows-specific documentation
-    - Document Windows installation process
-    - Document Windows-specific configuration options
-    - Document WSL integration
-    - Document troubleshooting steps
+- [ ] 16. Implement diagnostics and crash reporting
+  - [x] 16.1 Implement Windows error logging
+
+
+    - Create Windows-specific log file paths (%LOCALAPPDATA%\ghostty\logs)
+    - Use Windows event logging APIs for system-level errors
+    - Include Windows version and system information in logs
+    - _Requirements: 12.2, 12.5_
+
+  - [x] 16.2 Implement crash report generation
+
+
+    - Use Windows debugging APIs (MiniDumpWriteDump)
+    - Generate crash dumps on unhandled exceptions
+    - Include system information in crash reports
+    - Store crash dumps in appropriate location
+    - _Requirements: 12.3_
+
+  - [x] 16.3 Implement error dialogs
+
+
+
+    - Create Windows-native error dialogs using MessageBoxW
+    - Display critical errors to user with actionable information
+    - Provide options to view logs or report issues
+    - _Requirements: 12.4_
+
+- [ ] 17. Performance optimization
+  - [ ] 17.1 Implement dirty region tracking
+    - Track which terminal cells have changed since last frame
+    - Only update changed regions in renderer
+    - Minimize GPU uploads and draw calls
+    - _Requirements: 13.2_
+
+  - [ ] 17.2 Implement threading optimizations
+    - Use Windows thread pool APIs for background tasks
+    - Optimize PTY I/O thread performance
+    - Minimize thread synchronization overhead
+    - Profile and optimize critical paths
+    - _Requirements: 13.1_
+
+  - [ ] 17.3 Implement memory optimizations
+    - Pool and reuse allocations for frequently allocated objects
+    - Implement glyph atlas eviction for unused glyphs
+    - Respond to Windows memory pressure notifications
+    - Profile memory usage and identify leaks
+    - _Requirements: 13.2, 13.4_
+
+  - [ ] 17.4 Implement idle optimizations
+    - Reduce rendering frequency when terminal is idle
+    - Release GPU resources when window is minimized
+    - Minimize CPU usage when no output is being generated
+    - Implement frame pacing to avoid unnecessary work
+    - _Requirements: 13.3, 13.5_
+
+- [ ] 18. Implement Windows installer
+  - [ ] 18.1 Create WiX installer project
+    - Set up WiX Toolset configuration
+    - Define installer structure and components
+    - Configure installation directory (%PROGRAMFILES%\Ghostty)
+    - Include all necessary files (executable, DLLs, resources)
+    - _Requirements: 10.1, 10.2_
+
+  - [ ] 18.2 Implement installer features
+    - Create Start Menu shortcuts
+    - Add optional PATH registration
+    - Register file associations (optional)
+    - Create uninstaller with proper cleanup
+    - Add to Windows Programs and Features
+    - _Requirements: 10.3, 10.4, 10.6_
+
+  - [ ] 18.3 Implement Windows Terminal integration
+    - Register Ghostty in Windows Terminal profiles
+    - Add Ghostty as terminal provider option
+    - Provide default profile configuration
+    - _Requirements: 10.5_
+
+  - [ ] 18.4 Create installer build pipeline
+    - Add installer build step to CI
+    - Generate signed installer packages
+    - Upload installer artifacts for releases
+    - _Requirements: 10.1, 10.2_
+
+- [ ] 19. Documentation and polish
+  - [ ] 19.1 Review and update Windows documentation
+    - Review existing documentation in docs/windows/
+    - Update installation instructions based on final installer
+    - Add troubleshooting section for common issues
+    - Document known limitations and workarounds
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
 
-  - [x] 18.2 Create example configurations
+  - [ ] 19.2 Create example configurations
     - Provide PowerShell configuration example
     - Provide WSL configuration example
     - Provide Windows Terminal theme import example
+    - Document recommended fonts and settings
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
 
-  - [x] 18.3 Create migration guide
+  - [ ] 19.3 Create migration guide
     - Document migration from Windows Terminal
     - Document migration from ConEmu
-    - Provide config conversion tools
+    - Provide config conversion tools or scripts
+    - Create comparison table of features
+    - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
+
+  - [ ] 19.4 Create Windows release checklist
+    - Document pre-release testing requirements
+    - Create checklist for Windows-specific validation
+    - Document release process for Windows builds
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_

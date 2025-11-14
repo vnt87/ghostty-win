@@ -117,7 +117,7 @@ pub fn terminate(self: *App) void {
 }
 
 /// Called by CoreApp to wake up the event loop
-pub fn wakeup(self: *App) void {
+pub fn wakeup(_: *App) void {
     // Post a custom message to wake up the message loop
     // We can use WM_NULL which is safe and does nothing
     _ = c.PostThreadMessageW(c.GetCurrentThreadId(), c.WM_NULL, 0, 0);
@@ -131,7 +131,6 @@ pub fn performAction(
 ) !bool {
     _ = self;
     _ = target;
-    _ = action;
     _ = value;
     
     // TODO: Implement Windows-specific actions
@@ -243,7 +242,6 @@ pub fn performIpc(
 ) !bool {
     _ = alloc;
     _ = target;
-    _ = action;
     _ = value;
     
     // TODO: Implement Windows IPC (named pipes, etc.)

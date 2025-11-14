@@ -178,7 +178,6 @@ pub fn setClipboard(
 
 /// Get default termio environment
 pub fn defaultTermioEnv(self: *Surface) !std.process.EnvMap {
-    _ = self;
     // TODO: Implement Windows-specific environment setup
     return std.process.getEnvMap(self.app.allocator);
 }

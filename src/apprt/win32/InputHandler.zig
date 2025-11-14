@@ -95,7 +95,7 @@ pub fn handleKeyUp(
 }
 
 /// Handle WM_CHAR message
-pub fn handleChar(self: *InputHandler, char: u32) !void {
+pub fn handleChar(_: *InputHandler, char: u32) !void {
     // Convert character to UTF-8
     var utf8_buf: [4]u8 = undefined;
     const utf8_len = std.unicode.utf8Encode(@intCast(char), &utf8_buf) catch {
@@ -112,7 +112,7 @@ pub fn handleChar(self: *InputHandler, char: u32) !void {
 
 /// Handle mouse messages
 pub fn handleMouse(
-    self: *InputHandler,
+    _: *InputHandler,
     msg: u32,
     x: i32,
     y: i32,
@@ -154,7 +154,7 @@ pub fn handleMouse(
 
 /// Handle IME messages
 pub fn handleIME(
-    self: *InputHandler,
+    _: *InputHandler,
     msg: u32,
     wparam: c.WPARAM,
     lparam: c.LPARAM,
@@ -231,7 +231,7 @@ fn translateKey(self: *InputHandler, vkey: u32, pressed: bool) !?[]const u8 {
         // Control key combinations
         'A'...'Z' => |key| blk: {
             if (self.modifiers.ctrl) {
-                const ctrl_char = @as(u8, @intCast(key - 'A' + 1));
+                _ = key; // TODO: Convert to ctrl character (key - 'A' + 1) and return sequence
                 // TODO: Return single character sequence
                 break :blk null;
             }
